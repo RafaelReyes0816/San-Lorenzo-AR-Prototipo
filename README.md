@@ -26,20 +26,42 @@ La primera vez el navegador mostrará una advertencia por el certificado autofir
 
 ## Requisitos
 
-- Node.js 20 o superior.
-- `pnpm` (recomendado; el proyecto usa `pnpm-lock.yaml`). Si no está instalado, los scripts usan `npm --legacy-peer-deps` como respaldo.
+- Node.js 20.19 o superior.
+- `npm` (incluido con Node.js). El proyecto usa `package-lock.json`; `start.sh` detecta el gestor disponible y aplica `--legacy-peer-deps` para evitar el conflicto de peers.
+
+## Despliegue en Vercel
+
+El proyecto ya incluye `vercel.json` y `.npmrc` para que el despliegue funcione sin configuración manual:
+
+- **Framework:** Vite (detectado automáticamente).
+- **Build:** `npm run build` → carpeta `dist/`.
+- **Dependencias:** `.npmrc` activa `legacy-peer-deps` para evitar el conflicto de peers entre React 19 y las dependencias de Vite.
+- **Navegación:** `vercel.json` reescribe cualquier ruta a `index.html`, de modo que recargar o entrar por enlace directo nunca devuelve 404.
+
+Pasos:
+
+1. Importa el repositorio en [vercel.com/new](https://vercel.com/new).
+2. Deja la configuración detectada (Vite, `npm run build`, salida `dist`).
+3. Despliega. Vercel entrega HTTPS, necesario para que la cámara y el giroscopio funcionen.
+
+También puedes desplegar desde la terminal:
+
+```bash
+npx vercel          # preview
+npx vercel --prod   # producción
+```
 
 ## Scripts
 
 | Comando | Descripción |
 |---|---|
-| `pnpm install` | Instala dependencias (usar pnpm; `npm install` falla por un conflicto de peers). |
-| `pnpm dev` / `pnpm dev:https` | Servidor de desarrollo en el puerto 3000 (HTTP / HTTPS). |
-| `pnpm build` | Genera la build de producción en `dist/`. |
-| `pnpm preview` / `pnpm preview:https` | Sirve `dist/` en el puerto 4173 (HTTP) o 3443 (HTTPS). |
-| `pnpm start` | Alias de `dev:https`. |
-| `pnpm start:prod` | Compila y sirve la build por HTTPS en el puerto 3443. |
-| `pnpm lint` | Verificación de TypeScript (`tsc --noEmit`). No hay tests ni ESLint. |
+| `npm install` | Instala dependencias aplicando `--legacy-peer-deps` desde `.npmrc`. |
+| `npm run dev` / `npm run dev:https` | Servidor de desarrollo en el puerto 3000 (HTTP / HTTPS). |
+| `npm run build` | Genera la build de producción en `dist/`. |
+| `npm run preview` / `npm run preview:https` | Sirve `dist/` en el puerto 4173 (HTTP) o 3443 (HTTPS). |
+| `npm start` | Alias de `dev:https`. |
+| `npm run start:prod` | Compila y sirve la build por HTTPS en el puerto 3443. |
+| `npm run lint` | Verificación de TypeScript (`tsc --noEmit`). No hay tests ni ESLint. |
 
 ## Acceso desde un móvil
 
