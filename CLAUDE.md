@@ -23,6 +23,7 @@ Requiere Node.js ≥ 20.19. `.npmrc` fija `legacy-peer-deps=true` (React 19 fren
 | `npm run preview:https` | Sirve `dist/` en HTTPS (puerto 3443). |
 | `npm run start:prod` | `build` + `preview:https`. |
 | `npm run lint` | `tsc --noEmit`. Es el único typecheck del proyecto. |
+| `npm run clean` | Borra `dist/` y `server.js`. |
 | `./start.sh` / `./start.sh --prod` | Lanzador: detecta npm/pnpm, instala deps y arranca HTTPS. `start.bat` es el equivalente para Windows. |
 
 **No hay framework de tests ni ESLint.** No existe comando para correr un test: la verificación es `npm run lint` + `npm run build` + prueba manual en el navegador.
@@ -130,7 +131,7 @@ La identidad sale del lugar: **el ladrillo de adobe de la iglesia, la cal encala
 
 | Token | Uso |
 |---|---|
-| `night` / `night-2` / `night-3` | suelo y superficies, del más profundo al más elevado |
+| `night` / `night-2` / `night-3` / `night-4` | suelo y superficies, del más profundo al más elevado |
 | `ink` / `ink-dim` / `ink-faint` | texto principal, secundario y terciario |
 | `rule` / `rule-soft` | filetes y separadores |
 | `adobe` | **chapaco y acción principal** (identidad cultural) |
@@ -139,6 +140,8 @@ La identidad sale del lugar: **el ladrillo de adobe de la iglesia, la cal encala
 | `brick` | error y destrucción |
 
 Cada acento tiene un significado **fijo** en toda la app. No introduzcas un color nuevo sin decidir qué significa.
+
+Cada acento de marca trae además sus variantes: `-soft` (realce claro, para texto sobre fondo oscuro) y `-deep` (oscurecido, para bordes y fondos hundidos). La base es el color que define el significado; las variantes solo adjusts tono y contraste.
 
 ### Tipografía
 
@@ -177,5 +180,5 @@ El HUD de cámara sí conserva superficies flotantes con desenfoque: flotan sobr
 ## Convenciones
 
 - Iconos: siempre `lucide-react` con `aria-hidden="true"`.
-- Componentes: `React.FC` + props tipadas en la cabecera del archivo. Exportan named export; `Sphere360Viewer` además exporta default porque se importa con `React.lazy`.
-- El ancho de las pantallas de cámara/editor es `max-w-lg md:max-w-2xl lg:max-w-3xl`: diseño móvil primero.
+- Componentes: `React.FC` + props tipadas en la cabecera del archivo. Exportan named export; `Sphere360Viewer` y `PlacesMap` además exportan default porque se importan con `React.lazy` (el mapa llega diferido por `LazyPlacesMap`).
+- **Anchos de pantalla**: la cámara es móvil primero (`max-w-lg md:max-w-2xl lg:max-w-3xl`) y la carga usa `max-w-lg md:max-w-2xl`. La portada usa `max-w-5xl` y el **taller de administración `max-w-6xl`** con rejilla de 12 columnas: es una vista de escritorio con filas tipo tabla, no móvil primero.

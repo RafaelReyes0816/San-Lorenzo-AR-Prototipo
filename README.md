@@ -31,7 +31,9 @@ La primera vez el navegador mostrará una advertencia por el certificado autofir
 
 ## Despliegue en Vercel
 
-El proyecto ya incluye `vercel.json` y `.npmrc` para que el despliegue funcione sin configuración manual:
+El proyecto ya está desplegado en **https://san-lorenzo-ar-prototipo.vercel.app** (proyecto `san-lorenzo-ar-prototipo`, cuenta `rafael-reyes-projects`). Cada `push` a `main` dispara un despliegue de producción.
+
+El repositorio incluye `vercel.json` y `.npmrc` para que el despliegue funcione sin configuración manual:
 
 - **Framework:** Vite (detectado automáticamente).
 - **Build:** `npm run build` → carpeta `dist/`.
@@ -62,6 +64,7 @@ npx vercel --prod   # producción
 | `npm start` | Alias de `dev:https`. |
 | `npm run start:prod` | Compila y sirve la build por HTTPS en el puerto 3443. |
 | `npm run lint` | Verificación de TypeScript (`tsc --noEmit`). No hay tests ni ESLint. |
+| `npm run clean` | Borra `dist/` y `server.js`. |
 
 ## Acceso desde un móvil
 
@@ -104,15 +107,21 @@ La app está planteada como **una guía de viaje impresa leída de noche**. La p
 ## Estructura
 
 - `src/App.tsx`: estado global y máquina de pantallas (`explore | editor | loading | camera`).
-- `src/components/`: `ExploreView`, `EditorView`, `LoadingView`, `CameraView`, `ChapacoGuide`, `Sphere360Viewer`, `MapSection`, `PlacesMap`, `LocationPickerModal` y `ResilientImage`.
+- `src/main.tsx`: punto de entrada; monta `App` en `#root`.
+- `src/types/ar.ts`: tipos compartidos (`TargetItem`, `AppScreen`, `CompiledMindBundle`…).
+- `src/components/`: `ExploreView`, `EditorView`, `LoadingView`, `CameraView`, `ChapacoGuide`, `Sphere360Viewer`, `MapSection`, `PlacesMap`, `LazyPlacesMap`, `LocationPickerModal`, `SanLorenzoLogo` y `ResilientImage`.
 - `src/components/PlacesMap.tsx`: visor de mapa (Leaflet + OpenStreetMap) con pines propios y agrupación por proximidad.
+- `src/components/LazyPlacesMap.tsx`: carga diferida del mapa, para que Leaflet vaya en su propio chunk.
 - `src/components/MapSection.tsx`: la lámina del mapa en la portada.
 - `src/components/LocationPickerModal.tsx`: selector de ubicación del modo administrador.
+- `src/components/ResilientImage.tsx`: imagen con respaldo si el recurso falla.
+- `src/components/SanLorenzoLogo.tsx`: el logo vectorial de la app.
 - `src/data/defaultTargets.ts`: los lugares predefinidos con su ubicación real.
 - `src/data/mapConstants.ts`: centro del casco y zoom por defecto del mapa.
 - `src/hooks/useDeviceOrientation.ts`: permiso iOS y deltas del giroscopio para la Vista 360°.
 - `src/utils/mindCompiler.ts`: análisis de imágenes y compilador `.mind` simulado.
 - `src/utils/storage.ts`: persistencia en IndexedDB (incluye la ubicación de cada lugar).
+- `src/utils/arPhotoCapture.ts`: composición de la postal AR en canvas y su descarga o compartición.
 - `src/index.css`: tema Tailwind v4 (dark-only), efectos 360° y estilos del mapa.
 - `start.sh` / `start.bat`: lanzadores HTTPS para Linux/macOS y Windows.
 
