@@ -152,14 +152,18 @@ Regla de integración: **el nombre de un lugar se renderiza siempre en Fraunces*
 
 ### Dos registros
 
-- **Público** (portada, mapa, cámara): editorial. Superficies con filete, índice rayado, mapa como lámina con pie de foto, Pasaporte como sello con borde troquelado.
+- **Público** (portada, mapa, cámara): editorial. Superficies de cristal sobre la noche índigo (`.sl-glass` / `.sl-glass-soft`), índice rayado, mapa como lámina con pie de foto y Pasaporte con los sellos circulares de cada lugar.
 - **Administrador** (`EditorView`): **taller de prencompresión**. Superficie fría y mate (`#0f1016` / `#17181f`), filas densas tipo tabla, sin desenfoque ni sombras blandas. El rol se distingue de un vistazo.
 
-El HUD de cámara sí conserva superficies flotantes con desenfoque: flotan sobre el video y eso es funcional.
+El registro público usa desenfoque; el admin no usa ni `.sl-glass` ni `backdrop-blur`: el cristal es de la portada, no de las dos tablas.
+
+El HUD de cámara conserva superficies flotantes con desenfoque: flotan sobre el video y eso es funcional.
 
 ### Primitivas CSS
 
-`src/index.css` define las primitivas en `@layer components`: `.sl-btn` (+ `--primary`, `--valley`, `--quiet`, `--danger`), `.sl-chip`, `.sl-rule`, `.sl-sep`, `.sl-eyebrow`, `.sl-plate-title`, `.sl-bench`.
+`src/index.css` define las primitivas en `@layer components`: `.sl-btn` (+ `--primary`, `--valley`, `--quiet`, `--danger`), `.sl-chip`, `.sl-rule`, `.sl-sep`, `.sl-eyebrow`, `.sl-plate-title`, `.sl-bench` y las superficies de cristal `.sl-glass`, `.sl-glass-soft`, `.sl-glass-strong`.
+
+Las tres `sl-glass` son el **cristal editorial oscuro**: fondo translúcido (`color-mix` sobre `night-2`/`night`), borde de tinta al 8–12 %, brillo interior de 1 px y `backdrop-filter: blur(14–18px) saturate(110–120 %)`. Un bloque `@supports not (backdrop-filter)` sube la opacidad a ~94 % donde el navegador no lo soporta. La diferencia entre las tres es la fuerza: `-soft` es el velo ligero (chips, pies de lámina, estados vacíos), la base es la superficie estándar y `-strong` el panel flotante que debe leerse por encima de un video (la guía Chapaco).
 
 > **Ojo con las capas de CSS.** Tailwind v4 coloca las utilidades en la capa `utilities`, que va **después** de `components`. Por eso las primitivas viven en `components`: así `h-[380px]` gana sobre `height: 100%`. Pero **el CSS de Leaflet se inyecta en tiempo de ejecución y va sin capa**, así que sus overrides (`.sl-map .leaflet-control-zoom`, etc.) **tienen que quedarse sin capa** y usar `.sl-map` como calificador para subir la especificidad. Si mueves las primitivas a `@layer components` y el mapa pierde el tema oscuro, es por esto.
 

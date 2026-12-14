@@ -101,7 +101,8 @@ La app está planteada como **una guía de viaje impresa leída de noche**. La p
 
 - Los titulares y los nombres de lugar usan **Fraunces**; la interfaz usa **Archivo**.
 - El color marca el significado: **naranja adobe** para lo chapaco y la acción principal, **verde agua** para la tecnología y el 360°, **oro** para lo que ya descubriste, **rojo** para los errores.
-- La portada es una **lámina**; los lugares forman un **índice** rayado; el mapa es una lámina con pie de foto; el **Pasaporte** es un sello.
+- La portada es una **lámina**; los lugares forman un **índice** rayado; el mapa es una lámina con pie de foto; el **Pasaporte** lleva los sellos circulares de cada lugar.
+- La app pública usa **cristal editorial oscuro**: superficies translúcidas con desenfoque (`sl-glass`, `sl-glass-soft`, `sl-glass-strong`) sobre la noche índigo.
 - El **taller de administración** es frío, mate y denso, para que se distinga de un vistazo de la app pública.
 
 ## Estructura
@@ -115,14 +116,14 @@ La app está planteada como **una guía de viaje impresa leída de noche**. La p
 - `src/components/MapSection.tsx`: la lámina del mapa en la portada.
 - `src/components/LocationPickerModal.tsx`: selector de ubicación del modo administrador.
 - `src/components/ResilientImage.tsx`: imagen con respaldo si el recurso falla.
-- `src/components/SanLorenzoLogo.tsx`: el logo vectorial de la app.
+- `src/components/SanLorenzoLogo.tsx`: el logo de la app (campanario colonial enmarcado por las esquinas de enfoque AR).
 - `src/data/defaultTargets.ts`: los lugares predefinidos con su ubicación real.
 - `src/data/mapConstants.ts`: centro del casco y zoom por defecto del mapa.
 - `src/hooks/useDeviceOrientation.ts`: permiso iOS y deltas del giroscopio para la Vista 360°.
 - `src/utils/mindCompiler.ts`: análisis de imágenes y compilador `.mind` simulado.
 - `src/utils/storage.ts`: persistencia en IndexedDB (incluye la ubicación de cada lugar).
 - `src/utils/arPhotoCapture.ts`: composición de la postal AR en canvas y su descarga o compartición.
-- `src/index.css`: tema Tailwind v4 (dark-only), efectos 360° y estilos del mapa.
+- `src/index.css`: tema Tailwind v4 (dark-only), primitivas de cristal, efectos 360° y estilos del mapa.
 - `start.sh` / `start.bat`: lanzadores HTTPS para Linux/macOS y Windows.
 
 ## Documentación para agentes
