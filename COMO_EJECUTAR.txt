@@ -27,7 +27,9 @@ COMO ABRIRLO EN EL CELULAR (CON CAMARA Y MOVIMIENTO 360):
    - En Chrome: toca "Configuracion avanzada" -> "Continuar a 192.168.X.X".
    - En Safari: toca "Mostrar detalles" -> "visitar este sitio web".
 4. Listo! Ya puedes probar:
+   - Mapa de los lugares en la portada: toca un pin para abrir su vista 360.
    - Guia Chapaco con narracion de voz ("Escuchar historia").
    - Camara real ("Camara") + boton de foto para sacar Postales AR.
    - Vista 360 WebGL -> toca "Mover celular" y gira con tu telefono.
-   - Modo Admin (arriba a la derecha en Inicio) para subir nuevas fotos.
+   - Taller de administracion (el engranaje arriba a la derecha en Inicio)
+     para subir nuevas fotos y ubicarlas en el mapa.

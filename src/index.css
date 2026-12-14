@@ -1,144 +1,112 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ---------------------------------------------------------------------------
+   SAN LORENZO AR · sistema visual
+   La paleta sale del lugar: el ladrillo de adobe de la iglesia, la cal
+   encalada de las casas, el agua del Guadalquivir y el oro del sol de altura,
+   sobre la noche índigo del valle de Tarija.
+
+   Cada acento tiene un significado fijo en toda la app:
+     adobe  → chapaco, acción principal, identidad cultural
+     valley → tecnología, AR, interacción, datos vivos
+     sun    → lo descubierto, lo que ya visitaste, sellos
+     brick  → error, destruction
+   --------------------------------------------------------------------------- */
+
 @theme {
-  --color-success: #22C55E;
-  --color-on-success: #052E16;
-  --color-warning: #F59E0B;
-  --color-on-warning: #451A03;
+  --color-night: #141521;
+  --color-night-2: #1c1d2a;
+  --color-night-3: #262838;
+  --color-night-4: #33354a;
 
-  --color-light-primary: #9D4300;
-  --color-light-on-primary: #FFFFFF;
-  --color-light-primary-container: #F97316;
-  --color-light-on-primary-container: #582200;
-  --color-light-secondary: #00668A;
-  --color-light-on-secondary: #FFFFFF;
-  --color-light-secondary-container: #40C2FD;
-  --color-light-on-secondary-container: #004D6A;
-  --color-light-error: #BA1A1A;
-  --color-light-on-error: #FFFFFF;
-  --color-light-error-container: #FFDAD6;
-  --color-light-on-error-container: #93000A;
-  --color-light-background: #FFF8F5;
-  --color-light-on-background: #1E1B19;
-  --color-light-surface: #FFF8F5;
-  --color-light-surface-container-lowest: #FFFFFF;
-  --color-light-surface-container-low: #FAF2EE;
-  --color-light-surface-container: #F4ECE8;
-  --color-light-surface-container-high: #EFE7E3;
-  --color-light-surface-container-highest: #E9E1DD;
-  --color-light-on-surface: #1E1B19;
-  --color-light-on-surface-variant: #584237;
-  --color-light-outline: #8C7164;
-  --color-light-outline-variant: #E0C0B1;
+  --color-ink: #f0e6d2;
+  --color-ink-dim: #a9a293;
+  --color-ink-faint: #6f6a5e;
 
-  --color-dark-primary: #FFB690;
-  --color-dark-on-primary: #552100;
-  --color-dark-primary-container: #F97316;
-  --color-dark-on-primary-container: #582200;
-  --color-dark-secondary: #7BD0FF;
-  --color-dark-on-secondary: #00354A;
-  --color-dark-secondary-container: #00A6E0;
-  --color-dark-on-secondary-container: #00374D;
-  --color-dark-error: #FFB4AB;
-  --color-dark-on-error: #690005;
-  --color-dark-error-container: #93000A;
-  --color-dark-on-error-container: #FFDAD6;
-  --color-dark-background: #161311;
-  --color-dark-on-background: #E9E1DD;
-  --color-dark-surface: #161311;
-  --color-dark-surface-container-lowest: #100E0C;
-  --color-dark-surface-container-low: #1E1B19;
-  --color-dark-surface-container: #221F1D;
-  --color-dark-surface-container-high: #2D2927;
-  --color-dark-surface-container-highest: #383432;
-  --color-dark-on-surface: #E9E1DD;
-  --color-dark-on-surface-variant: #E0C0B1;
-  --color-dark-outline: #A78B7D;
-  --color-dark-outline-variant: #584237;
+  --color-rule: #3a3b4d;
+  --color-rule-soft: #2a2c3a;
 
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --color-adobe: #c25e38;
+  --color-adobe-soft: #e0865e;
+  --color-adobe-deep: #7d3a20;
+
+  --color-valley: #4e8e8c;
+  --color-valley-soft: #7fb9b6;
+  --color-valley-deep: #24413f;
+
+  --color-sun: #d8a24a;
+  --color-sun-soft: #e8c384;
+  --color-sun-deep: #4a3413;
+
+  --color-brick: #c4453c;
+  --color-brick-soft: #e07a72;
+  --color-brick-deep: #2c1614;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-headline: "Fraunces", Georgia, serif;
+  --font-title: "Fraunces", Georgia, serif;
+  --font-body: "Archivo", system-ui, sans-serif;
+  --font-label: "Archivo", system-ui, sans-serif;
+  --font-mono: "Archivo", system-ui, sans-serif;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 10px;
   --radius-full: 9999px;
 
-  --spacing-gutter-xs: 4px;
-  --spacing-gutter-sm: 8px;
-  --spacing-gutter-md: 12px;
-  --spacing-gutter-lg: 16px;
-  --spacing-gutter-xl: 24px;
-  --spacing-section: 32px;
-  --spacing-page-margin: 16px;
-
-  --font-display: "Space Grotesk", sans-serif;
-  --font-headline: "Space Grotesk", sans-serif;
-  --font-title: "Geist", sans-serif;
-  --font-body: "Geist", sans-serif;
-  --font-label: "Geist", sans-serif;
-  --font-mono: "Geist Mono", monospace;
-
-  --text-display-lg: 40px;
+  --text-display-lg: 44px;
   --text-display-lg--line-height: 44px;
-  --text-display-lg--letter-spacing: -0.5px;
-  --text-display-lg--font-weight: 700;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-lg--font-weight: 600;
 
-  --text-display-lg-mobile: 28px;
-  --text-display-lg-mobile--line-height: 32px;
-  --text-display-lg-mobile--letter-spacing: -0.25px;
-  --text-display-lg-mobile--font-weight: 700;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 34px;
+  --text-display-lg-mobile--letter-spacing: -0.015em;
+  --text-display-lg-mobile--font-weight: 600;
 
-  --text-headline-lg: 34px;
-  --text-headline-lg--line-height: 40px;
-  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg: 30px;
+  --text-headline-lg--line-height: 34px;
+  --text-headline-lg--letter-spacing: -0.015em;
   --text-headline-lg--font-weight: 600;
 
-  --text-headline-lg-mobile: 22px;
-  --text-headline-lg-mobile--line-height: 28px;
-  --text-headline-lg-mobile--letter-spacing: 0px;
+  --text-headline-lg-mobile: 23px;
+  --text-headline-lg-mobile--line-height: 27px;
+  --text-headline-lg-mobile--letter-spacing: -0.01em;
   --text-headline-lg-mobile--font-weight: 600;
 
-  --text-headline-sm: 18px;
+  --text-headline-sm: 19px;
   --text-headline-sm--line-height: 24px;
-  --text-headline-sm--letter-spacing: 0px;
+  --text-headline-sm--letter-spacing: -0.005em;
   --text-headline-sm--font-weight: 600;
 
   --text-title-md: 16px;
-  --text-title-md--line-height: 22px;
+  --text-title-md--line-height: 21px;
   --text-title-md--letter-spacing: 0px;
   --text-title-md--font-weight: 600;
 
   --text-body-md: 14px;
-  --text-body-md--line-height: 20px;
+  --text-body-md--line-height: 21px;
   --text-body-md--letter-spacing: 0px;
   --text-body-md--font-weight: 400;
 
-  --text-body-sm: 12px;
-  --text-body-sm--line-height: 16px;
-  --text-body-sm--letter-spacing: 0.1px;
+  --text-body-sm: 12.5px;
+  --text-body-sm--line-height: 17px;
+  --text-body-sm--letter-spacing: 0.005em;
   --text-body-sm--font-weight: 400;
 
-  --text-label-lg: 15px;
-  --text-label-lg--line-height: 20px;
-  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg: 13px;
+  --text-label-lg--line-height: 17px;
+  --text-label-lg--letter-spacing: 0.02em;
   --text-label-lg--font-weight: 600;
 
-  --text-label-sm: 12px;
-  --text-label-sm--line-height: 16px;
-  --text-label-sm--letter-spacing: 0.25px;
-  --text-label-sm--font-weight: 500;
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.06em;
+  --text-label-sm--font-weight: 600;
 
-  --text-mono-md: 13px;
-  --text-mono-md--line-height: 18px;
-  --text-mono-md--letter-spacing: 0px;
-  --text-mono-md--font-weight: 500;
-
-  --text-mono-sm: 11px;
-  --text-mono-sm--line-height: 14px;
-  --text-mono-sm--letter-spacing: 0.2px;
-  --text-mono-sm--font-weight: 500;
-
-  --transition-duration-state-change: 100ms;
+  --transition-duration-state-change: 120ms;
   --transition-duration-surface-enter: 220ms;
   --transition-duration-surface-exit: 150ms;
 
@@ -149,21 +117,154 @@
 
 html,
 body {
-  background-color: #020617; /* slate-950: continuity across editor, loading and camera */
+  background-color: #141521; /* el valle de noche: continuo en todas las pantallas */
   overflow-x: hidden;
 }
 
-.material-symbols-outlined {
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  line-height: 1 !important;
-  box-sizing: content-box;
-  overflow: hidden;
-  white-space: nowrap;
-  direction: ltr;
-  vertical-align: middle;
+/* ---------------------------------------------------------------------------
+   Primitivas compartidas
+   Un solo lugar define cada superficie, así que las cinco pantallas hablan
+   el mismo idioma en vez de inventar la suya.
+
+   Van en la capa `components` a propósito: las utilidades de Tailwind están
+   en la capa `utilities`, que va después, de modo que `h-[380px]` gana sobre
+   `height: 100%` (sin capa, el CSS sin capa le ganaría a cualquier utilidad).
+   --------------------------------------------------------------------------- */
+
+@layer components {
+
+/* Relleno de imprenta: titular sobre bloque de tinta, con filete arriba. */
+.sl-plate-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  text-wrap: balance;
 }
+
+/* Etiqueta de lámina o entrada de índice: pequeña, espaciada, en versalitas. */
+.sl-eyebrow {
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}
+
+/* Filete: la línea fina que separa bloques en una guía impresa. */
+.sl-rule {
+  height: 1px;
+  background: var(--color-rule);
+  border: 0;
+}
+
+/* Filete vertical: separa datos relacionados en una misma línea. */
+.sl-sep {
+  display: inline-block;
+  width: 1px;
+  height: 10px;
+  background: var(--color-rule);
+}
+
+/* Botón: una sola forma, tres niveles de énfasis. */
+.sl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-duration-state-change) var(--ease-state-change),
+    color var(--transition-duration-state-change) var(--ease-state-change),
+    border-color var(--transition-duration-state-change) var(--ease-state-change);
+  cursor: pointer;
+}
+
+.sl-btn:focus-visible {
+  outline: 2px solid var(--color-adobe-soft);
+  outline-offset: 2px;
+}
+
+.sl-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.sl-btn--primary {
+  background: var(--color-adobe);
+  color: #fff6ee;
+  border: 1px solid var(--color-adobe);
+}
+
+.sl-btn--primary:hover:not(:disabled) {
+  background: var(--color-adobe-soft);
+  border-color: var(--color-adobe-soft);
+}
+
+.sl-btn--valley {
+  background: transparent;
+  color: var(--color-valley-soft);
+  border: 1px solid color-mix(in srgb, var(--color-valley) 55%, transparent);
+}
+
+.sl-btn--valley:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-valley) 18%, transparent);
+  color: #d3ecea;
+}
+
+.sl-btn--quiet {
+  background: transparent;
+  color: var(--color-ink-dim);
+  border: 1px solid var(--color-rule);
+}
+
+.sl-btn--quiet:hover:not(:disabled) {
+  background: var(--color-night-3);
+  color: var(--color-ink);
+}
+
+.sl-btn--danger {
+  background: transparent;
+  color: var(--color-brick-soft);
+  border: 1px solid color-mix(in srgb, var(--color-brick) 45%, transparent);
+}
+
+.sl-btn--danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-brick) 16%, transparent);
+}
+
+/* Ficha de dato: coordenadas, puntos de característica, contadores. */
+.sl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-rule);
+  background: var(--color-night-2);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-dim);
+}
+
+/* Superficie del taller (modo administrador): fría, mate, sin blur. */
+.sl-bench {
+  background: #17181f;
+  border: 1px solid var(--color-rule-soft);
+  border-radius: var(--radius-lg);
+}
+} /* fin @layer components */
 
 @keyframes slowOrbit {
   from {
@@ -178,16 +279,6 @@ body {
   animation: slowOrbit 4s linear infinite;
 }
 
-.pano-360-viewport {
-  background-repeat: repeat-x;
-  cursor: grab;
-  touch-action: none;
-}
-
-.pano-360-viewport:active {
-  cursor: grabbing;
-}
-
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
@@ -199,6 +290,9 @@ body {
   }
 }
 
+/* Solo para lo que aparece en respuesta a una acción (avisos, diálogos,
+   fichas abiertas). Las tarjetas y filas de la portada no se animan al
+   cargar: entran fijas, como una página impresa. */
 .animate-fade-slide-up {
   animation: fadeSlideUp 220ms cubic-bezier(0.2, 0, 0, 1) both;
 }
@@ -225,35 +319,160 @@ body {
   scrollbar-width: none;
 }
 
-.pano-sphere-orb {
-  background-size: auto 100%;
-  background-repeat: repeat-x;
-  animation: orbitTexture 16s linear infinite;
-  box-shadow:
-    inset -18px -12px 32px rgba(16, 14, 12, 0.78),
-    inset 10px 8px 24px rgba(255, 182, 144, 0.22);
-}
-
-@keyframes orbitTexture {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 200% 50%;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .orbit-ring,
   .animate-fade-slide-up,
   .guide-float {
     animation: none;
   }
-  .pano-360-viewport {
-    transition: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Mapa (Leaflet + OpenStreetMap)
+   Los estilos se prefijan con `.sl-map` para ganar en especificidad al CSS de
+   Leaflet, que se inyecta después de este archivo (el visor se carga diferido).
+   --------------------------------------------------------------------------- */
+
+/* El contenedor va en la capa `components` para que la utilidad de altura
+   (`h-[380px]`) gane. Los overrides de Leaflet, en cambio, se quedan SIN capa:
+   el CSS de Leaflet se inyecta en tiempo de ejecución y, al no tener capa,
+   le ganaría a cualquier regla con capa. Por eso usan `.sl-map` como
+   calificador y así suben la especificidad. */
+@layer components {
+  .sl-map {
+    width: 100%;
+    height: 100%;
+    min-height: 200px;
   }
-  .pano-sphere-orb {
-    animation: none;
-    background-position: 50% 50%;
-  }
+}
+
+.sl-map .leaflet-container {
+  background: #141521;
+  font: inherit;
+  z-index: 0;
+}
+
+/* Los tiles de OSM son claros: se invierten para que el mapa case con la
+   noche del valle. El filtro se aplica solo al panel de tiles, de modo que los
+   pines (panel de marcadores) y la atribución no se invierten. */
+.sl-map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) saturate(0.5) brightness(0.92) contrast(0.98);
+}
+
+.sl-map .leaflet-control-zoom {
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.sl-map .leaflet-control-zoom a {
+  width: 30px;
+  height: 30px;
+  line-height: 28px;
+  font-size: 16px;
+  color: var(--color-ink-dim);
+  background: rgba(20, 21, 33, 0.92);
+  border-bottom-color: var(--color-rule);
+}
+
+.sl-map .leaflet-control-zoom a:hover {
+  color: var(--color-ink);
+  background: rgba(38, 40, 56, 0.96);
+}
+
+.sl-map .leaflet-control-attribution {
+  background: rgba(20, 21, 33, 0.84);
+  color: var(--color-ink-faint);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: var(--radius-md) 0 0 0;
+}
+
+.sl-map .leaflet-control-attribution a {
+  color: var(--color-valley-soft);
+}
+
+.sl-map .leaflet-tooltip {
+  background: rgba(20, 21, 33, 0.96);
+  border: 1px solid var(--color-rule);
+  color: var(--color-ink);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+  font-family: var(--font-body);
+  font-size: 12px;
+  padding: 4px 8px;
+}
+
+.sl-map .leaflet-tooltip-top::before {
+  border-top-color: var(--color-rule);
+}
+
+/* Marcadores propios (divIcon): el HTML es nuestro, no el icono por defecto. */
+.sl-map-icon {
+  background: transparent;
+  border: none;
+}
+
+.sl-map-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: linear-gradient(140deg, #d0714a, #b3542f);
+  border: 2px solid #e9b393;
+  color: #fff6ee;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.sl-map-icon:hover .sl-map-pin {
+  transform: scale(1.14);
+}
+
+/* Descubierto: el oro del sol de altura. */
+.sl-map-pin--discovered {
+  background: linear-gradient(140deg, #e8c384, #c78f33);
+  border-color: #f2e0b4;
+  color: #3a2a0c;
+}
+
+/* Cluster: el color del agua, para que nunca se confunda con un lugar. */
+.sl-map-pin--cluster {
+  width: 34px;
+  height: 34px;
+  font-size: 13px;
+  background: linear-gradient(140deg, #5fa5a3, #3d7573);
+  border-color: #a8d6d4;
+  /* Anillo extra: el cluster muestra una cantidad de lugares, no un número de
+     orden, y no debe confundirse con un pin. */
+  box-shadow:
+    0 0 0 3px rgba(168, 214, 212, 0.28),
+    0 6px 16px rgba(0, 0, 0, 0.5);
+}
+
+.sl-map-pin--picked {
+  background: #5fa5a3;
+  border-color: #d3ecea;
+  cursor: grab;
+  box-shadow:
+    0 0 0 6px rgba(95, 165, 163, 0.26),
+    0 6px 16px rgba(0, 0, 0, 0.5);
+}
+
+.sl-map-ghost {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: rgba(169, 162, 147, 0.5);
+  border: 1px solid rgba(20, 21, 33, 0.8);
 }

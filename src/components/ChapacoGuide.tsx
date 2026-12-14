@@ -30,11 +30,11 @@ export const ChapacoAvatar: React.FC<{ speaking?: boolean; size?: 'sm' | 'lg' }>
       aria-hidden="true"
     >
       <div
-        className={`absolute inset-0 rounded-full blur-md transition-opacity ${
-          speaking ? 'bg-orange-500/45 opacity-100' : 'bg-sky-400/25 opacity-75'
+        className={`absolute inset-0 rounded-full blur-sm transition-opacity ${
+          speaking ? 'bg-adobe/40 opacity-100' : 'bg-valley-soft/16 opacity-70'
         }`}
       />
-      <div className="relative w-full h-full rounded-full bg-gradient-to-b from-slate-800 to-slate-950 border-2 border-orange-400/80 shadow-lg shadow-orange-500/20 overflow-hidden flex items-end justify-center">
+      <div className="relative w-full h-full rounded-full bg-gradient-to-b from-night-3 to-night border-2 border-adobe-soft/80 shadow-lg shadow-adobe/20 overflow-hidden flex items-end justify-center">
         <svg viewBox="0 0 96 96" className="w-full h-full" fill="none">
           <circle cx="48" cy="44" r="34" fill="rgba(56,189,248,0.10)" />
           <path d="M16 96 C20 68 32 62 48 62 C64 62 76 68 80 96 Z" fill="#EA580C" />
@@ -45,11 +45,11 @@ export const ChapacoAvatar: React.FC<{ speaking?: boolean; size?: 'sm' | 'lg' }>
           <circle cx="48" cy="43" r="14" fill="#F1C29B" />
           <circle cx="34" cy="44" r="2.5" fill="#E5B28A" />
           <circle cx="62" cy="44" r="2.5" fill="#E5B28A" />
-          <circle cx="43" cy="42" r="1.8" fill="#1E293B" />
-          <circle cx="53" cy="42" r="1.8" fill="#1E293B" />
+          <circle cx="43" cy="42" r="1.8" fill="#262838" />
+          <circle cx="53" cy="42" r="1.8" fill="#262838" />
           <path
             d="M42 48 Q45 46 48 48 Q51 46 54 48"
-            stroke="#334155"
+            stroke="#3a3b4d"
             strokeWidth="2.2"
             strokeLinecap="round"
           />
@@ -64,7 +64,7 @@ export const ChapacoAvatar: React.FC<{ speaking?: boolean; size?: 'sm' | 'lg' }>
         </svg>
       </div>
       {speaking && (
-        <span className="absolute -bottom-0.5 -right-0.5 rounded-full bg-emerald-500 text-slate-950 p-0.5 shadow-md">
+        <span className="absolute -bottom-0.5 -right-0.5 rounded-full bg-sun text-night p-0.5 shadow-md">
           <Volume2 className="w-3 h-3 animate-pulse" />
         </span>
       )}
@@ -152,7 +152,7 @@ export const ChapacoGuide: React.FC<ChapacoGuideProps> = ({
     return (
       <section
         aria-label={`Resumen de ${target.title}`}
-        className="pointer-events-auto animate-fade-slide-up w-full max-w-md rounded-2xl bg-slate-950/82 backdrop-blur-xl border border-slate-700/75 px-3 py-2.5 shadow-2xl shadow-black/50 flex items-center gap-3"
+        className="pointer-events-auto animate-fade-slide-up w-full max-w-md rounded-2xl bg-night/82 backdrop-blur-xl border border-rule/75 px-3 py-2.5 shadow-2xl shadow-black/50 flex items-center gap-3"
       >
         <button
           type="button"
@@ -163,14 +163,14 @@ export const ChapacoGuide: React.FC<ChapacoGuideProps> = ({
           <ChapacoAvatar speaking={isSpeaking} size="sm" />
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <h2 className="text-sm font-bold text-white truncate">{target.title}</h2>
+              <h2 className="font-display text-[16px] font-semibold text-ink truncate">{target.title}</h2>
               {placeCounter && (
-                <span className="font-mono text-[11px] text-slate-400 tabular-nums shrink-0">
+                <span className="font-mono text-[11px] text-ink-dim tabular-nums shrink-0">
                   {placeCounter}
                 </span>
               )}
             </div>
-            <span className="inline-flex items-center gap-1 text-xs text-orange-300">
+            <span className="inline-flex items-center gap-1 text-xs text-adobe-soft">
               <span>{isSpeaking ? 'Narrando historia…' : 'Toca para leer la historia'}</span>
               <ChevronUp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             </span>
@@ -185,8 +185,8 @@ export const ChapacoGuide: React.FC<ChapacoGuideProps> = ({
             title={isSpeaking ? 'Detener voz' : 'Escuchar historia'}
             className={`w-10 h-10 rounded-xl shrink-0 inline-flex items-center justify-center transition cursor-pointer ${
               isSpeaking
-                ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/30'
-                : 'bg-gradient-to-r from-orange-500 to-orange-600 text-white hover:from-orange-400 hover:to-orange-500 shadow-md shadow-orange-500/25'
+                ? 'bg-sun text-night shadow-md shadow-sun/30'
+                : 'bg-adobe text-white hover:bg-adobe-soft shadow-md shadow-adobe/25'
             }`}
           >
             {isSpeaking ? (
@@ -204,17 +204,17 @@ export const ChapacoGuide: React.FC<ChapacoGuideProps> = ({
   return (
     <section
       aria-label={`Relato histórico de ${target.title}`}
-      className="pointer-events-auto animate-fade-slide-up w-full max-w-md rounded-3xl bg-slate-950/92 backdrop-blur-xl border border-orange-500/40 p-4 sm:p-5 shadow-2xl shadow-black/60 flex flex-col gap-3.5"
+      className="pointer-events-auto animate-fade-slide-up w-full max-w-md rounded-3xl bg-night/92 backdrop-blur-xl border border-adobe/40 p-4 sm:p-5 shadow-2xl shadow-black/60 flex flex-col gap-3.5"
     >
       <div className="flex items-start gap-3">
         <ChapacoAvatar speaking={isSpeaking} size="lg" />
         <div className="min-w-0 flex-1 flex flex-col gap-1">
           <div className="flex items-center flex-wrap gap-1.5">
-            <span className="inline-flex items-center rounded-full bg-orange-500/15 border border-orange-500/35 px-2.5 py-0.5 text-[11px] font-semibold text-orange-300">
+            <span className="sl-chip !border-adobe/35 !text-adobe-soft">
               Guía Chapaco
             </span>
             {target.era && (
-              <span className="inline-flex items-center rounded-full bg-sky-500/15 border border-sky-500/30 px-2.5 py-0.5 text-[11px] font-medium text-sky-300">
+              <span className="inline-flex items-center rounded-full bg-valley/15 border border-valley/30 px-2.5 py-0.5 text-[11px] font-medium text-valley-soft">
                 {target.era}
               </span>
             )}
@@ -223,7 +223,7 @@ export const ChapacoGuide: React.FC<ChapacoGuideProps> = ({
             {target.title}
           </h2>
           {target.locationTag && (
-            <span className="text-xs text-slate-400">{target.locationTag}</span>
+            <span className="text-xs text-ink-dim">{target.locationTag}</span>
           )}
         </div>
 
@@ -231,19 +231,19 @@ export const ChapacoGuide: React.FC<ChapacoGuideProps> = ({
           type="button"
           onClick={onToggleExpand}
           aria-label="Minimizar historia"
-          className="w-8 h-8 rounded-full bg-slate-900 border border-slate-700/80 text-slate-400 hover:text-white inline-flex items-center justify-center shrink-0 cursor-pointer"
+          className="w-8 h-8 rounded-full bg-night-2 border border-rule/80 text-ink-dim hover:text-white inline-flex items-center justify-center shrink-0 cursor-pointer"
         >
           <ChevronDown className="w-4 h-4" aria-hidden="true" />
         </button>
       </div>
 
-      <p className="text-sm leading-relaxed text-slate-100 text-pretty">
+      <p className="text-sm leading-relaxed text-ink text-pretty">
         “{storyText}”
       </p>
 
       {showFact && target.funFact && (
-        <div className="animate-fade-slide-up rounded-2xl bg-sky-500/10 border border-sky-400/30 px-3.5 py-2.5 text-xs sm:text-sm text-sky-100">
-          <span className="font-semibold text-sky-300">¿Sabías que…? </span>
+        <div className="animate-fade-slide-up rounded-2xl bg-valley/10 border border-valley-soft/30 px-3.5 py-2.5 text-xs sm:text-sm text-valley-soft">
+          <span className="font-semibold text-valley-soft">¿Sabías que…? </span>
           {target.funFact}
         </div>
       )}
@@ -255,8 +255,8 @@ export const ChapacoGuide: React.FC<ChapacoGuideProps> = ({
             onClick={handleToggleSpeech}
             className={`flex-1 min-h-11 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition cursor-pointer ${
               isSpeaking
-                ? 'bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/25'
-                : 'bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-400 hover:to-orange-500 text-white shadow-lg shadow-orange-500/25'
+                ? 'bg-sun text-night shadow-lg shadow-sun/25'
+                : 'bg-adobe hover:bg-adobe-soft text-white shadow-lg shadow-adobe/25'
             }`}
           >
             {isSpeaking ? (
@@ -280,8 +280,8 @@ export const ChapacoGuide: React.FC<ChapacoGuideProps> = ({
             aria-pressed={showFact}
             className={`min-h-11 px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
               showFact
-                ? 'bg-sky-500/25 border-sky-400 text-sky-100'
-                : 'bg-slate-900/90 border-slate-700/80 text-sky-300 hover:bg-slate-800'
+                ? 'bg-valley/25 border-valley-soft text-valley-soft'
+                : 'bg-night-2/90 border-rule/80 text-valley-soft hover:bg-night-3'
             }`}
           >
             <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />

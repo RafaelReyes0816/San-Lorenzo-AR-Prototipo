@@ -27,6 +27,10 @@ export interface TargetItem {
   imageUrl: string;
   aspectVariant?: 'landscape' | 'portrait';
   hotspots?: TargetHotspot[];
+  /** WGS84 latitude. Present when the place can be shown on the map. */
+  lat?: number;
+  /** WGS84 longitude. Present when the place can be shown on the map. */
+  lng?: number;
   /** Optional cultural guide metadata for San Lorenzo AR prototype */
   era?: string;
   locationTag?: string;

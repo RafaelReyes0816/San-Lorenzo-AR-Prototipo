@@ -1,3 +1,4 @@
+import { DEFAULT_TARGETS } from '../data/defaultTargets';
 import { CompiledMindBundle, TargetItem } from '../types/ar';
 
 const DB_NAME = 'probador_ar_db';
@@ -14,12 +15,42 @@ export interface PersistedAppState {
   discoveredIds?: string[];
 }
 
+/**
+ * Coordinates of the built-in places, used to backfill state that was saved
+ * before the map existed. Keyed by target id.
+ */
+const DEFAULT_COORDS = new Map(
+  DEFAULT_TARGETS.filter(
+    (target): target is TargetItem & { lat: number; lng: number } =>
+      typeof target.lat === 'number' && typeof target.lng === 'number'
+  ).map((target) => [target.id, { lat: target.lat, lng: target.lng }])
+);
+
+/**
+ * Restores the coordinates of the built-in places on state persisted before
+ * the map was added, without touching the coordinates the user placed by hand.
+ */
+function withDefaultCoords(targets: TargetItem[]): TargetItem[] {
+  return targets.map((target) => {
+    if (typeof target?.lat === 'number' && typeof target?.lng === 'number') {
+      return target;
+    }
+    const fallback = DEFAULT_COORDS.get(target?.id);
+    if (!fallback) return target;
+    return {
+      ...target,
+      lat: typeof target.lat === 'number' ? target.lat : fallback.lat,
+      lng: typeof target.lng === 'number' ? target.lng : fallback.lng,
+    };
+  });
+}
+
 function normalizeState(raw: unknown): PersistedAppState | null {
   if (!raw || typeof raw !== 'object') return null;
   const parsed = raw as Partial<PersistedAppState>;
   if (!Array.isArray(parsed.targets)) return null;
   return {
-    targets: parsed.targets,
+    targets: withDefaultCoords(parsed.targets),
     isCompiled: Boolean(parsed.isCompiled),
     compiledLabel: typeof parsed.compiledLabel === 'string' ? parsed.compiledLabel : 'Sin compilar',
     compiledBundle: parsed.compiledBundle ?? null,

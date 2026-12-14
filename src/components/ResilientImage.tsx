@@ -23,13 +23,13 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   if (hasError || !src) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-slate-800 to-slate-950 text-slate-400 p-2 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-night-3 text-ink-dim p-2 text-center ${className}`}
         role="img"
         aria-label={alt}
       >
-        <ImageIcon className="w-5 h-5 text-slate-500" aria-hidden="true" />
+        <ImageIcon className="w-5 h-5 text-ink-faint" aria-hidden="true" />
         {fallbackLabel && (
-          <span className="font-mono text-[11px] text-slate-500 truncate max-w-full mt-0.5">
+          <span className="font-mono text-[11px] text-ink-faint truncate max-w-full mt-0.5">
             {fallbackLabel}
           </span>
         )}

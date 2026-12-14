@@ -12,6 +12,8 @@ export const DEFAULT_TARGETS: TargetItem[] = [
     height: 1536,
     imageUrl: '/san-lorenzo/iglesia.jpg',
     aspectVariant: 'landscape',
+    lat: -21.418691,
+    lng: -64.749587,
     era: 'Siglo XVIII · Colonial',
     locationTag: 'Frente a la Plaza Principal',
     story:
@@ -48,6 +50,8 @@ export const DEFAULT_TARGETS: TargetItem[] = [
     height: 777,
     imageUrl: '/san-lorenzo/moto-mendez.jpg',
     aspectVariant: 'landscape',
+    lat: -21.417377,
+    lng: -64.749699,
     era: 'Siglo XIX · Independencia',
     locationTag: 'Centro Histórico de San Lorenzo',
     story:
@@ -84,6 +88,8 @@ export const DEFAULT_TARGETS: TargetItem[] = [
     height: 1080,
     imageUrl: '/san-lorenzo/plaza.jpg',
     aspectVariant: 'landscape',
+    lat: -21.417877,
+    lng: -64.749389,
     era: 'Centro Histórico',
     locationTag: 'Casco Viejo · San Lorenzo',
     story:
@@ -120,6 +126,8 @@ export const DEFAULT_TARGETS: TargetItem[] = [
     height: 1080,
     imageUrl: '/san-lorenzo/guadalquivir.jpg',
     aspectVariant: 'landscape',
+    lat: -21.336437,
+    lng: -64.766099,
     era: 'Patrimonio Natural',
     locationTag: 'Ribera de San Lorenzo',
     story:

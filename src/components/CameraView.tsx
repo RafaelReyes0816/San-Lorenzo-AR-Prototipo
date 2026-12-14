@@ -392,7 +392,7 @@ export const CameraView: React.FC<CameraViewProps> = ({
   const firstInfoHotspot = activeTarget?.hotspots?.find((h) => h.kind === 'info') ?? null;
 
   return (
-    <div className="min-h-screen max-w-lg md:max-w-2xl lg:max-w-3xl mx-auto relative flex flex-col justify-between overflow-hidden bg-slate-950 text-slate-200 md:border-x md:border-slate-800/60">
+    <div className="min-h-screen max-w-lg md:max-w-2xl lg:max-w-3xl mx-auto relative flex flex-col justify-between overflow-hidden bg-night text-ink md:border-x md:border-rule/60">
       {/* Live Device Camera or Real San Lorenzo Backdrop (Guía AR / Scan / Error) */}
       {(!isTargetMode || !is360Immersive) && (
         liveCameraActive && liveStream ? (
@@ -422,7 +422,7 @@ export const CameraView: React.FC<CameraViewProps> = ({
                 alt={`Cargando vista 360° de ${activeTarget.title}`}
                 className="w-full h-full object-cover opacity-70"
               />
-              <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-slate-950/85 border border-sky-500/40 px-4 py-1.5 text-xs font-medium text-sky-200 backdrop-blur-md">
+              <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-night/85 border border-valley/40 px-4 py-1.5 text-xs font-medium text-valley-soft backdrop-blur-md">
                 Cargando visor 360°…
               </span>
             </div>
@@ -451,10 +451,10 @@ export const CameraView: React.FC<CameraViewProps> = ({
       {showFloatingPins && (
         <>
           <div className="pointer-events-none absolute inset-x-5 top-20 bottom-44 z-10">
-            <span className="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-sky-400/60 rounded-tl-xl" />
-            <span className="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-sky-400/60 rounded-tr-xl" />
-            <span className="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-sky-400/60 rounded-bl-xl" />
-            <span className="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-sky-400/60 rounded-br-xl" />
+            <span className="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-valley-soft/60 rounded-tl-xl" />
+            <span className="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-valley-soft/60 rounded-tr-xl" />
+            <span className="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-valley-soft/60 rounded-bl-xl" />
+            <span className="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-valley-soft/60 rounded-br-xl" />
           </div>
 
           <div className="pointer-events-none absolute inset-x-4 top-22 z-20 flex items-center justify-between gap-2">
@@ -467,9 +467,9 @@ export const CameraView: React.FC<CameraViewProps> = ({
                     description: firstInfoHotspot.description,
                   })
                 }
-                className="pointer-events-auto guide-float inline-flex items-center gap-1.5 rounded-full bg-slate-950/80 border border-sky-400/75 px-3 py-1.5 text-xs font-semibold text-sky-100 shadow-lg backdrop-blur-md hover:bg-sky-500/25 cursor-pointer max-w-[52%]"
+                className="pointer-events-auto guide-float inline-flex items-center gap-1.5 rounded-full bg-night/80 border border-valley-soft/75 px-3 py-1.5 text-xs font-semibold text-valley-soft shadow-lg backdrop-blur-md hover:bg-valley/25 cursor-pointer max-w-[52%]"
               >
-                <span className="w-2 h-2 rounded-full bg-sky-400 shrink-0 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-valley-soft shrink-0 animate-pulse" />
                 <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span className="truncate">{firstInfoHotspot.label}</span>
               </button>
@@ -484,10 +484,10 @@ export const CameraView: React.FC<CameraViewProps> = ({
                   stepPlace(1);
                   triggerSceneToast(`Punto descubierto: ${nextPlace.title}`);
                 }}
-                className="pointer-events-auto guide-float inline-flex items-center gap-1.5 rounded-full bg-orange-500/90 border border-orange-200/80 px-3 py-1.5 text-xs font-semibold text-white shadow-lg shadow-orange-500/30 backdrop-blur-md hover:bg-orange-400 cursor-pointer max-w-[44%]"
+                className="pointer-events-auto guide-float inline-flex items-center gap-1.5 rounded-full bg-adobe/90 border border-adobe-soft/80 px-3 py-1.5 text-xs font-semibold text-white shadow-lg shadow-adobe/30 backdrop-blur-md hover:bg-adobe-soft cursor-pointer max-w-[44%]"
               >
                 {discoveredIds.includes(nextPlace.id) ? (
-                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0 text-emerald-200" aria-hidden="true" />
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0 text-sun" aria-hidden="true" />
                 ) : (
                   <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 )}
@@ -507,8 +507,8 @@ export const CameraView: React.FC<CameraViewProps> = ({
       )}
 
       {/* Subtle top/bottom legibility scrims (lighter so the real place shines through!) */}
-      <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-slate-950/80 to-transparent pointer-events-none z-10" />
-      <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-slate-950/92 via-slate-950/55 to-transparent pointer-events-none z-10" />
+      <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-night/80 to-transparent pointer-events-none z-10" />
+      <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-night/92 via-night/55 to-transparent pointer-events-none z-10" />
 
       {/* Minimal Top Bar: Inicio | Cámara | 360° (single 360° button on screen!) */}
       <header className="relative z-20 px-4 pt-4 pb-2 flex items-center justify-between gap-2">
@@ -518,7 +518,7 @@ export const CameraView: React.FC<CameraViewProps> = ({
             stopLiveCamera();
             onBack();
           }}
-          className="min-h-10 px-3 py-1.5 rounded-xl bg-slate-900/80 backdrop-blur-md text-slate-200 border border-slate-700/80 inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium transition-colors hover:bg-slate-800 hover:text-white cursor-pointer whitespace-nowrap"
+          className="min-h-10 px-3 py-1.5 rounded-xl bg-night-2/80 backdrop-blur-md text-ink border border-rule/80 inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium transition-colors hover:bg-night-3 hover:text-white cursor-pointer whitespace-nowrap"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>{adminMode ? 'Editar' : 'Inicio'}</span>
@@ -526,7 +526,7 @@ export const CameraView: React.FC<CameraViewProps> = ({
 
         {/* Discreet compass pill in 360° mode */}
         {isTargetMode && is360Immersive && hudVisible && (
-          <span className="px-2.5 py-1 rounded-full bg-slate-950/75 backdrop-blur-md border border-slate-700/70 font-mono text-[11px] text-sky-300 tabular-nums">
+          <span className="px-2.5 py-1 rounded-full bg-night/75 backdrop-blur-md border border-rule/70 font-mono text-[11px] text-valley-soft tabular-nums">
             {azimuthDeg}° · 360°
           </span>
         )}
@@ -539,8 +539,8 @@ export const CameraView: React.FC<CameraViewProps> = ({
               aria-label={liveCameraActive ? 'Usar foto del lugar' : 'Activar cámara real'}
               className={`min-h-10 px-3 py-1.5 rounded-xl backdrop-blur-md border inline-flex items-center gap-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 liveCameraActive
-                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/60'
-                  : 'bg-slate-900/80 text-sky-300 border-sky-500/40 hover:bg-sky-950/50'
+                  ? 'bg-sun/20 text-sun border-sun/60'
+                  : 'bg-night-2/80 text-valley-soft border-valley/40 hover:bg-valley-deep/50'
               }`}
             >
               {liveCameraActive ? (
@@ -561,7 +561,7 @@ export const CameraView: React.FC<CameraViewProps> = ({
             <button
               type="button"
               onClick={() => setIs360Immersive((prev) => !prev)}
-              className="min-h-10 px-3 py-1.5 rounded-xl bg-slate-900/80 backdrop-blur-md text-orange-300 border border-orange-500/45 hover:bg-orange-500/15 inline-flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              className="min-h-10 px-3 py-1.5 rounded-xl bg-night-2/80 backdrop-blur-md text-adobe-soft border border-adobe/45 hover:bg-adobe/15 inline-flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
             >
               {is360Immersive ? (
                 <>
@@ -583,7 +583,7 @@ export const CameraView: React.FC<CameraViewProps> = ({
               onClick={() => setHudVisible((prev) => !prev)}
               aria-label={hudVisible ? 'Ocultar controles' : 'Mostrar controles'}
               title={hudVisible ? 'Ocultar controles' : 'Mostrar controles'}
-              className="w-10 h-10 rounded-xl bg-slate-900/80 backdrop-blur-md text-slate-300 border border-slate-700/80 inline-flex items-center justify-center transition-colors hover:border-sky-400/60 hover:text-white cursor-pointer"
+              className="w-10 h-10 rounded-xl bg-night-2/80 backdrop-blur-md text-ink-dim border border-rule/80 inline-flex items-center justify-center transition-colors hover:border-valley-soft/60 hover:text-white cursor-pointer"
             >
               {hudVisible ? <EyeOff className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />}
             </button>
@@ -600,8 +600,8 @@ export const CameraView: React.FC<CameraViewProps> = ({
               aria-label={placingHotspot ? 'Cancelar colocación de punto' : 'Añadir punto de interés 360°'}
               className={`min-h-10 px-2.5 rounded-xl backdrop-blur-md border inline-flex items-center gap-1 text-xs font-medium transition-colors cursor-pointer ${
                 placingHotspot
-                  ? 'bg-orange-500 text-white border-orange-300'
-                  : 'bg-slate-900/80 text-orange-300 border-orange-500/40'
+                  ? 'bg-adobe text-white border-adobe-soft'
+                  : 'bg-night-2/80 text-adobe-soft border-adobe/40'
               }`}
             >
               <MapPinPlus className="w-4 h-4" aria-hidden="true" />
@@ -614,10 +614,10 @@ export const CameraView: React.FC<CameraViewProps> = ({
               type="button"
               onClick={handleDownloadMind}
               aria-label="Descargar archivo .mind"
-              className="w-10 h-10 rounded-xl bg-slate-900/80 backdrop-blur-md text-slate-300 border border-slate-700/80 inline-flex items-center justify-center cursor-pointer"
+              className="w-10 h-10 rounded-xl bg-night-2/80 backdrop-blur-md text-ink-dim border border-rule/80 inline-flex items-center justify-center cursor-pointer"
             >
               {savedMind ? (
-                <Check className="w-4 h-4 text-emerald-400" aria-hidden="true" />
+                <Check className="w-4 h-4 text-sun" aria-hidden="true" />
               ) : (
                 <Download className="w-4 h-4" aria-hidden="true" />
               )}
@@ -631,7 +631,7 @@ export const CameraView: React.FC<CameraViewProps> = ({
         <div
           role="status"
           aria-live="polite"
-          className="animate-fade-slide-up fixed top-18 left-1/2 -translate-x-1/2 z-40 rounded-full bg-slate-900/95 border border-sky-500/40 px-4 py-1.5 text-xs font-medium text-sky-200 shadow-xl backdrop-blur-md"
+          className="animate-fade-slide-up fixed top-18 left-1/2 -translate-x-1/2 z-40 rounded-full bg-night-2/95 border border-valley/40 px-4 py-1.5 text-xs font-medium text-valley-soft shadow-xl backdrop-blur-md"
         >
           {sceneToast}
         </div>
@@ -640,8 +640,8 @@ export const CameraView: React.FC<CameraViewProps> = ({
       {/* Placement Mode Banner (Admin) */}
       {placingHotspot && isTargetMode && is360Immersive && (
         <div className="relative z-20 mx-auto mt-1 px-4">
-          <div className="animate-fade-slide-up inline-flex items-center gap-2 rounded-full bg-orange-500/20 border border-orange-400/60 backdrop-blur-md px-4 py-1.5 text-xs font-medium text-orange-200">
-            <MapPinPlus className="w-4 h-4 text-orange-400 shrink-0" aria-hidden="true" />
+          <div className="animate-fade-slide-up inline-flex items-center gap-2 rounded-full bg-adobe/20 border border-adobe-soft/60 backdrop-blur-md px-4 py-1.5 text-xs font-medium text-adobe-soft">
+            <MapPinPlus className="w-4 h-4 text-adobe-soft shrink-0" aria-hidden="true" />
             <span>Toca cualquier lugar del 360° para fijar un punto</span>
           </div>
         </div>
@@ -651,13 +651,13 @@ export const CameraView: React.FC<CameraViewProps> = ({
       <main className="relative z-10 flex-1 flex flex-col items-center justify-end px-4 py-3 gap-2.5 pointer-events-none">
         {/* Tapped Floating Pin Info Bubble (Guía AR) */}
         {isTargetMode && !is360Immersive && arPinInfo && (
-          <div className="pointer-events-auto animate-fade-slide-up w-full max-w-md rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-sky-400/50 px-4 py-3 shadow-xl flex items-start justify-between gap-3">
+          <div className="pointer-events-auto animate-fade-slide-up w-full max-w-md rounded-lg bg-night/92 backdrop-blur-xl border border-valley-soft/50 px-4 py-3 shadow-xl flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-sky-300">
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-valley-soft">
                 <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
                 {arPinInfo.label}
               </span>
-              <p className="mt-1 text-xs sm:text-sm text-slate-200 leading-relaxed">
+              <p className="mt-1 text-xs sm:text-sm text-ink leading-relaxed">
                 {arPinInfo.description}
               </p>
             </div>
@@ -665,7 +665,7 @@ export const CameraView: React.FC<CameraViewProps> = ({
               type="button"
               onClick={() => setArPinInfo(null)}
               aria-label="Cerrar detalle del punto"
-              className="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 hover:text-white inline-flex items-center justify-center shrink-0 cursor-pointer"
+              className="w-7 h-7 rounded-lg bg-night-3 text-ink-dim hover:text-white inline-flex items-center justify-center shrink-0 cursor-pointer"
             >
               <X className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
@@ -677,33 +677,33 @@ export const CameraView: React.FC<CameraViewProps> = ({
           <div
             role="dialog"
             aria-label={`Información de ${selectedHotspot.label}`}
-            className="pointer-events-auto animate-fade-slide-up my-auto w-full max-w-sm rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-sky-500/40 p-4 shadow-2xl flex flex-col gap-3"
+            className="pointer-events-auto animate-fade-slide-up my-auto w-full max-w-sm rounded-lg bg-night/92 backdrop-blur-xl border border-valley/40 p-4 shadow-2xl flex flex-col gap-3"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2 min-w-0">
-                <span className="w-8 h-8 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 inline-flex items-center justify-center shrink-0">
+                <span className="w-8 h-8 rounded-xl bg-valley/15 border border-valley/30 text-valley-soft inline-flex items-center justify-center shrink-0">
                   <MapPin className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <h3 className="text-sm font-semibold text-white truncate">{selectedHotspot.label}</h3>
-                  <span className="text-[11px] text-slate-400">San Lorenzo · Historia</span>
+                  <h3 className="font-display text-[16px] font-semibold text-ink truncate">{selectedHotspot.label}</h3>
+                  <span className="text-[11px] text-ink-faint">Historia del lugar</span>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedHotspotId(null)}
                 aria-label="Cerrar ficha"
-                className="w-8 h-8 rounded-lg border border-slate-700/80 bg-slate-800/80 text-slate-300 inline-flex items-center justify-center hover:text-white cursor-pointer shrink-0"
+                className="w-8 h-8 rounded-lg border border-rule/80 bg-night-3/80 text-ink-dim inline-flex items-center justify-center hover:text-white cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
             {selectedHotspot.description && (
-              <p className="text-sm text-slate-200 leading-relaxed text-pretty">
+              <p className="text-sm text-ink leading-relaxed text-pretty">
                 {selectedHotspot.description}
               </p>
             )}
-            <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-800">
+            <div className="flex items-center justify-between gap-2 pt-1 border-t border-rule">
               {adminMode ? (
                 <button
                   type="button"
@@ -712,7 +712,7 @@ export const CameraView: React.FC<CameraViewProps> = ({
                     setSelectedHotspotId(null);
                     triggerSceneToast('Punto eliminado');
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs text-rose-400 hover:bg-rose-500/10 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs text-brick hover:bg-brick/10 cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                   Eliminar
@@ -723,7 +723,7 @@ export const CameraView: React.FC<CameraViewProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedHotspotId(null)}
-                className="rounded-xl bg-sky-500/15 border border-sky-500/30 px-3 py-1.5 text-xs font-medium text-sky-300 hover:bg-sky-500/25 cursor-pointer"
+                className="rounded-xl bg-valley/15 border border-valley/30 px-3 py-1.5 text-xs font-medium text-valley-soft hover:bg-valley/25 cursor-pointer"
               >
                 Cerrar
               </button>
@@ -733,15 +733,15 @@ export const CameraView: React.FC<CameraViewProps> = ({
 
         {/* Scan Mode Banner */}
         {simMode.kind === 'scan' && (
-          <div className="pointer-events-auto my-auto max-w-xs rounded-2xl bg-slate-900/90 backdrop-blur-md border border-slate-700/80 px-5 py-5 text-center flex flex-col items-center gap-3">
-            <QrCode className="w-8 h-8 text-sky-400" aria-hidden="true" />
+          <div className="pointer-events-auto my-auto max-w-xs rounded-lg bg-night/92 backdrop-blur-md border border-rule px-5 py-5 text-center flex flex-col items-center gap-3">
+            <QrCode className="w-8 h-8 text-valley-soft" aria-hidden="true" />
             <p className="text-sm font-semibold text-white text-balance">
               Apunta la cámara a un punto de San Lorenzo
             </p>
             <button
               type="button"
               onClick={liveCameraActive ? stopLiveCamera : () => void requestLiveCamera()}
-              className="min-h-10 px-4 py-2 rounded-xl bg-sky-500/15 text-sky-300 border border-sky-500/30 text-xs font-medium inline-flex items-center gap-1.5 hover:bg-sky-500/25 cursor-pointer"
+              className="min-h-10 px-4 py-2 rounded-xl bg-valley/15 text-valley-soft border border-valley/30 text-xs font-medium inline-flex items-center gap-1.5 hover:bg-valley/25 cursor-pointer"
             >
               {liveCameraActive ? <VideoOff className="w-4 h-4" aria-hidden="true" /> : <Video className="w-4 h-4" aria-hidden="true" />}
               <span>{liveCameraActive ? 'Usar vista demo' : 'Activar cámara real'}</span>
@@ -751,16 +751,16 @@ export const CameraView: React.FC<CameraViewProps> = ({
 
         {/* Camera Error Card */}
         {simMode.kind === 'err' && (
-          <div className="pointer-events-auto my-auto max-w-xs rounded-2xl bg-rose-950/90 backdrop-blur-md border border-rose-500/40 px-5 py-5 text-center flex flex-col items-center gap-3">
-            <VideoOff className="w-8 h-8 text-rose-400" aria-hidden="true" />
-            <h2 className="text-base font-semibold text-rose-200">No se pudo abrir la cámara</h2>
-            <p className="text-xs text-rose-300/90 text-pretty">
+          <div className="pointer-events-auto my-auto max-w-xs rounded-lg bg-brick-deep/95 backdrop-blur-md border border-brick/40 px-5 py-5 text-center flex flex-col items-center gap-3">
+            <VideoOff className="w-8 h-8 text-brick" aria-hidden="true" />
+            <h2 className="text-base font-semibold text-brick">No se pudo abrir la cámara</h2>
+            <p className="text-xs text-brick/90 text-pretty">
               Asegúrate de abrir por https:// y permitir acceso a la cámara, o continúa con la vista demostrativa.
             </p>
             <button
               type="button"
               onClick={() => setSimMode({ kind: 'target', index: 0 })}
-              className="min-h-10 px-4 py-2 rounded-xl bg-orange-500 text-white text-xs font-semibold hover:bg-orange-400 cursor-pointer"
+              className="min-h-10 px-4 py-2 rounded-xl bg-adobe text-white text-xs font-semibold hover:bg-adobe-soft cursor-pointer"
             >
               Continuar con demo
             </button>
@@ -791,7 +791,7 @@ export const CameraView: React.FC<CameraViewProps> = ({
               disabled={targets.length <= 1}
               onClick={() => stepPlace(-1)}
               aria-label="Lugar anterior"
-              className="w-11 h-11 rounded-full bg-slate-900/80 backdrop-blur-md border border-slate-700/80 text-slate-200 hover:border-orange-400/60 hover:text-white disabled:opacity-30 inline-flex items-center justify-center cursor-pointer"
+              className="w-11 h-11 rounded-full bg-night-2/80 backdrop-blur-md border border-rule/80 text-ink hover:border-adobe-soft/60 hover:text-white disabled:opacity-30 inline-flex items-center justify-center cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -802,9 +802,9 @@ export const CameraView: React.FC<CameraViewProps> = ({
               onClick={() => void handleCapturePhoto()}
               aria-label={`Sacar foto AR de ${activeTarget.title}`}
               title="Sacar Foto Postal AR"
-              className="group relative w-16 h-16 rounded-full border-4 border-orange-400/90 bg-slate-950/60 backdrop-blur-md p-1.5 shadow-xl shadow-orange-500/30 active:scale-90 transition cursor-pointer disabled:opacity-50"
+              className="group relative w-16 h-16 rounded-full border-4 border-adobe-soft/90 bg-night/60 backdrop-blur-md p-1.5 shadow-xl shadow-adobe/30 active:scale-90 transition cursor-pointer disabled:opacity-50"
             >
-              <span className="w-full h-full rounded-full bg-white group-hover:bg-orange-50 inline-flex items-center justify-center text-slate-950">
+              <span className="w-full h-full rounded-full bg-white group-hover:bg-ink inline-flex items-center justify-center text-night">
                 <Camera className="w-6 h-6" aria-hidden="true" />
               </span>
             </button>
@@ -814,7 +814,7 @@ export const CameraView: React.FC<CameraViewProps> = ({
               disabled={targets.length <= 1}
               onClick={() => stepPlace(1)}
               aria-label="Siguiente lugar"
-              className="w-11 h-11 rounded-full bg-slate-900/80 backdrop-blur-md border border-slate-700/80 text-slate-200 hover:border-orange-400/60 hover:text-white disabled:opacity-30 inline-flex items-center justify-center cursor-pointer"
+              className="w-11 h-11 rounded-full bg-night-2/80 backdrop-blur-md border border-rule/80 text-ink hover:border-adobe-soft/60 hover:text-white disabled:opacity-30 inline-flex items-center justify-center cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -826,17 +826,17 @@ export const CameraView: React.FC<CameraViewProps> = ({
           <div className="w-full max-w-md flex flex-col items-center gap-2 animate-fade-slide-up">
             {/* Sensor feedback only when an error/warning applies */}
             {motionSupported && motionStatus === 'insecure' && (
-              <span role="status" className="rounded-xl bg-rose-950/90 border border-rose-500/40 px-3 py-1 text-xs text-rose-200 text-center">
+              <span role="status" className="rounded-xl bg-brick-deep/90 border border-brick/40 px-3 py-1 text-xs text-brick text-center">
                 El giroscopio requiere <strong>https://</strong>.
               </span>
             )}
             {motionSupported && motionStatus === 'denied' && (
-              <span role="status" className="rounded-xl bg-rose-950/90 border border-rose-500/40 px-3 py-1 text-xs text-rose-200 text-center">
+              <span role="status" className="rounded-xl bg-brick-deep/90 border border-brick/40 px-3 py-1 text-xs text-brick text-center">
                 Permiso denegado. Arrastra con el dedo para girar 360°.
               </span>
             )}
             {motionSupported && motionStatus === 'unavailable' && (
-              <span role="status" className="rounded-xl bg-slate-900/90 border border-slate-700 px-3 py-1 text-xs text-slate-300 text-center">
+              <span role="status" className="rounded-xl bg-night-2/90 border border-rule px-3 py-1 text-xs text-ink-dim text-center">
                 Sin giroscopio detectado. Arrastra con el dedo para girar.
               </span>
             )}
@@ -853,8 +853,8 @@ export const CameraView: React.FC<CameraViewProps> = ({
                 aria-pressed={motionEnabled}
                 className={
                   motionEnabled
-                    ? 'min-h-10 px-3.5 py-1.5 rounded-full bg-emerald-500 text-slate-950 font-semibold border border-emerald-400 shadow-lg shadow-emerald-500/30 inline-flex items-center gap-1.5 text-xs cursor-pointer'
-                    : 'min-h-10 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-sky-500 to-cyan-500 text-slate-950 font-semibold shadow-lg shadow-sky-500/25 inline-flex items-center gap-1.5 text-xs cursor-pointer disabled:opacity-50'
+                    ? 'min-h-10 px-3.5 py-1.5 rounded-full bg-sun text-night font-semibold border border-sun shadow-lg shadow-sun/30 inline-flex items-center gap-1.5 text-xs cursor-pointer'
+                    : 'min-h-10 px-3.5 py-1.5 rounded-full bg-valley text-night font-semibold shadow-lg shadow-valley/25 inline-flex items-center gap-1.5 text-xs cursor-pointer disabled:opacity-50'
                 }
               >
                 {motionEnabled ? <Hand className="w-4 h-4" aria-hidden="true" /> : <Smartphone className="w-4 h-4" aria-hidden="true" />}
@@ -867,13 +867,13 @@ export const CameraView: React.FC<CameraViewProps> = ({
                 </span>
               </button>
 
-              <div className="inline-flex items-center rounded-full bg-slate-900/85 backdrop-blur-md border border-slate-700/80 p-0.5">
+              <div className="inline-flex items-center rounded-full bg-night-2/85 backdrop-blur-md border border-rule/80 p-0.5">
                 <button
                   type="button"
                   onClick={() => adjustZoom(10)}
                   disabled={fov >= MAX_FOV}
                   aria-label="Alejar vista 360°"
-                  className="w-9 h-9 rounded-full text-slate-200 hover:bg-slate-800 disabled:opacity-35 inline-flex items-center justify-center cursor-pointer"
+                  className="w-9 h-9 rounded-full text-ink hover:bg-night-3 disabled:opacity-35 inline-flex items-center justify-center cursor-pointer"
                 >
                   <Minus className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -881,9 +881,9 @@ export const CameraView: React.FC<CameraViewProps> = ({
                   type="button"
                   onClick={recenter360}
                   aria-label="Centrar vista 360°"
-                  className="px-2 h-9 rounded-full text-slate-200 hover:bg-slate-800 inline-flex items-center gap-1 cursor-pointer"
+                  className="px-2 h-9 rounded-full text-ink hover:bg-night-3 inline-flex items-center gap-1 cursor-pointer"
                 >
-                  <Crosshair className="w-3.5 h-3.5 text-orange-400" aria-hidden="true" />
+                  <Crosshair className="w-3.5 h-3.5 text-adobe-soft" aria-hidden="true" />
                   <span className="font-mono text-[11px] tabular-nums">{zoomPercent}%</span>
                 </button>
                 <button
@@ -891,7 +891,7 @@ export const CameraView: React.FC<CameraViewProps> = ({
                   onClick={() => adjustZoom(-10)}
                   disabled={fov <= MIN_FOV}
                   aria-label="Acercar vista 360°"
-                  className="w-9 h-9 rounded-full text-slate-200 hover:bg-slate-800 disabled:opacity-35 inline-flex items-center justify-center cursor-pointer"
+                  className="w-9 h-9 rounded-full text-ink hover:bg-night-3 disabled:opacity-35 inline-flex items-center justify-center cursor-pointer"
                 >
                   <Plus className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -905,8 +905,8 @@ export const CameraView: React.FC<CameraViewProps> = ({
                 aria-label={autoRotate ? 'Pausar rotación automática' : 'Rotación automática'}
                 className={`w-10 h-10 rounded-full backdrop-blur-md border inline-flex items-center justify-center cursor-pointer disabled:opacity-40 ${
                   autoRotate
-                    ? 'bg-orange-500/25 text-orange-300 border-orange-400/60'
-                    : 'bg-slate-900/85 text-slate-200 border-slate-700/80 hover:border-sky-400/60'
+                    ? 'bg-adobe/25 text-adobe-soft border-adobe-soft/60'
+                    : 'bg-night-2/85 text-ink border-rule/80 hover:border-valley-soft/60'
                 }`}
               >
                 {autoRotate ? <Pause className="w-4 h-4" aria-hidden="true" /> : <Play className="w-4 h-4" aria-hidden="true" />}
@@ -914,19 +914,19 @@ export const CameraView: React.FC<CameraViewProps> = ({
             </div>
 
             {/* Compact Place Switcher Row in 360° */}
-            <div className="w-full rounded-2xl bg-slate-950/82 backdrop-blur-xl border border-slate-800 px-2 py-1.5 flex items-center justify-between gap-2">
+            <div className="w-full rounded-2xl bg-night/82 backdrop-blur-xl border border-rule px-2 py-1.5 flex items-center justify-between gap-2">
               <button
                 type="button"
                 disabled={targets.length <= 1}
                 onClick={() => stepPlace(-1)}
                 aria-label="Lugar anterior"
-                className="w-9 h-9 rounded-xl text-slate-300 hover:bg-slate-800 disabled:opacity-30 inline-flex items-center justify-center cursor-pointer shrink-0"
+                className="w-9 h-9 rounded-xl text-ink-dim hover:bg-night-3 disabled:opacity-30 inline-flex items-center justify-center cursor-pointer shrink-0"
               >
                 <ChevronLeft className="w-4 h-4" aria-hidden="true" />
               </button>
               <div className="min-w-0 text-center">
-                <h2 className="text-xs sm:text-sm font-semibold text-white truncate">{activeTarget.title}</h2>
-                <span className="font-mono text-[10px] text-slate-400 tabular-nums">
+                <h2 className="font-display text-[15px] font-semibold text-ink truncate">{activeTarget.title}</h2>
+                <span className="font-mono text-[10px] text-ink-dim tabular-nums">
                   {activeTargetIndex + 1} / {targets.length}
                 </span>
               </div>
@@ -935,7 +935,7 @@ export const CameraView: React.FC<CameraViewProps> = ({
                 disabled={targets.length <= 1}
                 onClick={() => stepPlace(1)}
                 aria-label="Siguiente lugar"
-                className="w-9 h-9 rounded-xl text-slate-300 hover:bg-slate-800 disabled:opacity-30 inline-flex items-center justify-center cursor-pointer shrink-0"
+                className="w-9 h-9 rounded-xl text-ink-dim hover:bg-night-3 disabled:opacity-30 inline-flex items-center justify-center cursor-pointer shrink-0"
               >
                 <ChevronRight className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -946,7 +946,7 @@ export const CameraView: React.FC<CameraViewProps> = ({
         {/* Technical State Switcher: shown ONLY in Admin Mode */}
         {adminMode && (
           <div
-            className="w-full bg-slate-900/90 backdrop-blur-md rounded-xl border border-slate-800 p-1 flex items-center gap-1 overflow-x-auto no-scrollbar"
+            className="w-full bg-night-2/90 backdrop-blur-md rounded-xl border border-rule p-1 flex items-center gap-1 overflow-x-auto no-scrollbar"
             role="tablist"
             aria-label="Simular estado de cámara"
           >
@@ -964,8 +964,8 @@ export const CameraView: React.FC<CameraViewProps> = ({
                   }}
                   className={
                     active
-                      ? 'flex-1 min-w-[72px] min-h-8 px-2 py-1 rounded-lg bg-orange-500 text-white text-xs font-semibold cursor-pointer whitespace-nowrap truncate'
-                      : 'flex-1 min-w-[72px] min-h-8 px-2 py-1 rounded-lg text-slate-400 text-xs font-medium hover:bg-slate-800 cursor-pointer whitespace-nowrap truncate'
+                      ? 'flex-1 min-w-[72px] min-h-8 px-2 py-1 rounded-lg bg-adobe text-white text-xs font-semibold cursor-pointer whitespace-nowrap truncate'
+                      : 'flex-1 min-w-[72px] min-h-8 px-2 py-1 rounded-lg text-ink-dim text-xs font-medium hover:bg-night-3 cursor-pointer whitespace-nowrap truncate'
                   }
                 >
                   {shortPlaceName(target.title, idx)}
@@ -979,8 +979,8 @@ export const CameraView: React.FC<CameraViewProps> = ({
               onClick={() => setSimMode({ kind: 'scan' })}
               className={
                 simMode.kind === 'scan'
-                  ? 'min-w-[68px] min-h-8 px-2 py-1 rounded-lg bg-sky-500/25 text-sky-200 text-xs font-semibold cursor-pointer whitespace-nowrap'
-                  : 'min-w-[68px] min-h-8 px-2 py-1 rounded-lg text-slate-400 text-xs font-medium hover:bg-slate-800 cursor-pointer whitespace-nowrap'
+                  ? 'min-w-[68px] min-h-8 px-2 py-1 rounded-lg bg-valley/25 text-valley-soft text-xs font-semibold cursor-pointer whitespace-nowrap'
+                  : 'min-w-[68px] min-h-8 px-2 py-1 rounded-lg text-ink-dim text-xs font-medium hover:bg-night-3 cursor-pointer whitespace-nowrap'
               }
             >
               Escanear
@@ -995,8 +995,8 @@ export const CameraView: React.FC<CameraViewProps> = ({
               }}
               className={
                 simMode.kind === 'err'
-                  ? 'min-w-[56px] min-h-8 px-2 py-1 rounded-lg bg-rose-500/25 text-rose-200 text-xs font-semibold cursor-pointer whitespace-nowrap'
-                  : 'min-w-[56px] min-h-8 px-2 py-1 rounded-lg text-slate-400 text-xs font-medium hover:bg-slate-800 cursor-pointer whitespace-nowrap'
+                  ? 'min-w-[56px] min-h-8 px-2 py-1 rounded-lg bg-brick/25 text-brick text-xs font-semibold cursor-pointer whitespace-nowrap'
+                  : 'min-w-[56px] min-h-8 px-2 py-1 rounded-lg text-ink-dim text-xs font-medium hover:bg-night-3 cursor-pointer whitespace-nowrap'
               }
             >
               Error
@@ -1012,16 +1012,16 @@ export const CameraView: React.FC<CameraViewProps> = ({
           aria-modal="true"
           aria-label={`Postal AR de ${capturedPostcard.placeTitle}`}
           onClick={() => setCapturedPostcard(null)}
-          className="animate-fade-slide-up fixed inset-0 z-50 flex items-center justify-center bg-slate-950/88 p-4 backdrop-blur-md"
+          className="animate-fade-slide-up fixed inset-0 z-50 flex items-center justify-center bg-night/88 p-4 backdrop-blur-md"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm rounded-3xl border border-orange-500/40 bg-slate-900 p-4 flex flex-col gap-3.5 shadow-2xl"
+            className="w-full max-w-sm rounded-lg border border-adobe/40 bg-[#17181f] p-4 flex flex-col gap-3.5 shadow-2xl"
           >
             <div className="flex items-center justify-between gap-2">
               <div>
-                <h3 className="text-sm font-bold text-white">¡Postal AR capturada!</h3>
-                <p className="text-xs text-emerald-400 inline-flex items-center gap-1">
+                <h3 className="font-display text-[17px] font-semibold text-ink">¡Postal AR capturada!</h3>
+                <p className="text-[12px] text-sun inline-flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                   Sello desbloqueado en tu Pasaporte
                 </p>
@@ -1030,13 +1030,13 @@ export const CameraView: React.FC<CameraViewProps> = ({
                 type="button"
                 onClick={() => setCapturedPostcard(null)}
                 aria-label="Cerrar postal"
-                className="w-9 h-9 rounded-xl border border-slate-700/80 bg-slate-800/80 text-slate-300 inline-flex items-center justify-center hover:text-white cursor-pointer"
+                className="w-9 h-9 rounded-xl border border-rule/80 bg-night-3/80 text-ink-dim inline-flex items-center justify-center hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950">
+            <div className="overflow-hidden rounded-md border border-rule bg-night">
               <img
                 src={capturedPostcard.dataUrl}
                 alt={`Postal AR de ${capturedPostcard.placeTitle}`}
@@ -1051,7 +1051,7 @@ export const CameraView: React.FC<CameraViewProps> = ({
                   downloadPostcard(capturedPostcard.dataUrl, capturedPostcard.placeTitle);
                   triggerSceneToast('Foto guardada en tu dispositivo');
                 }}
-                className="flex-1 min-h-11 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-400 hover:to-orange-500 text-white text-sm font-semibold inline-flex items-center justify-center gap-1.5 shadow-lg shadow-orange-500/25 cursor-pointer"
+                className="sl-btn sl-btn--primary flex-1"
               >
                 <Download className="w-4 h-4" aria-hidden="true" />
                 Guardar foto
@@ -1061,7 +1061,7 @@ export const CameraView: React.FC<CameraViewProps> = ({
                 <button
                   type="button"
                   onClick={() => void handleSharePostcard()}
-                  className="min-h-11 px-4 rounded-xl bg-sky-500/15 border border-sky-500/35 text-sky-300 hover:bg-sky-500/25 text-sm font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="sl-btn sl-btn--valley"
                 >
                   <Share2 className="w-4 h-4" aria-hidden="true" />
                   Compartir
@@ -1079,20 +1079,20 @@ export const CameraView: React.FC<CameraViewProps> = ({
           aria-modal="true"
           aria-label="Nuevo punto de interés 360°"
           onClick={() => setDraftAnchor(null)}
-          className="animate-fade-slide-up fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+          className="animate-fade-slide-up fixed inset-0 z-50 flex items-center justify-center bg-night/80 p-4 backdrop-blur-sm"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-5 flex flex-col gap-4 shadow-2xl"
+            className="w-full max-w-md rounded-lg border border-rule bg-[#17181f] p-5 flex flex-col gap-4 shadow-2xl"
           >
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <span className="w-9 h-9 rounded-xl bg-orange-500/15 border border-orange-500/30 text-orange-400 inline-flex items-center justify-center">
+                <span className="w-9 h-9 rounded-xl bg-adobe/15 border border-adobe/30 text-adobe-soft inline-flex items-center justify-center">
                   <MapPinPlus className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="text-sm font-semibold text-white">Nuevo punto 360°</h3>
-                  <p className="font-mono text-[11px] text-slate-400 tabular-nums">
+                  <h3 className="font-display text-[17px] font-semibold text-ink">Nuevo punto 360°</h3>
+                  <p className="font-mono text-[11px] text-ink-dim tabular-nums">
                     Ángulo {Math.round(draftAnchor.yaw)}° · Altura {Math.round(draftAnchor.yPct)}%
                   </p>
                 </div>
@@ -1101,7 +1101,7 @@ export const CameraView: React.FC<CameraViewProps> = ({
                 type="button"
                 onClick={() => setDraftAnchor(null)}
                 aria-label="Cancelar nuevo punto"
-                className="w-9 h-9 rounded-xl border border-slate-700/80 bg-slate-800/80 text-slate-300 inline-flex items-center justify-center hover:text-white cursor-pointer"
+                className="w-9 h-9 rounded-xl border border-rule/80 bg-night-3/80 text-ink-dim inline-flex items-center justify-center hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -1113,8 +1113,8 @@ export const CameraView: React.FC<CameraViewProps> = ({
                 onClick={() => setDraftKind('info')}
                 className={`rounded-xl border px-3 py-2 text-xs font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
                   draftKind === 'info'
-                    ? 'bg-sky-500/20 border-sky-400 text-sky-200'
-                    : 'bg-slate-950/70 border-slate-800 text-slate-400 hover:text-slate-200'
+                    ? 'bg-valley/20 border-valley-soft text-valley-soft'
+                    : 'bg-night/70 border-rule text-ink-dim hover:text-ink'
                 }`}
               >
                 <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1126,8 +1126,8 @@ export const CameraView: React.FC<CameraViewProps> = ({
                 onClick={() => setDraftKind('portal')}
                 className={`rounded-xl border px-3 py-2 text-xs font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors disabled:opacity-40 disabled:pointer-events-none ${
                   draftKind === 'portal'
-                    ? 'bg-orange-500/20 border-orange-400 text-orange-200'
-                    : 'bg-slate-950/70 border-slate-800 text-slate-400 hover:text-slate-200'
+                    ? 'bg-adobe/20 border-adobe-soft text-adobe-soft'
+                    : 'bg-night/70 border-rule text-ink-dim hover:text-ink'
                 }`}
               >
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1137,24 +1137,24 @@ export const CameraView: React.FC<CameraViewProps> = ({
 
             <div className="flex flex-col gap-3">
               <label className="flex flex-col">
-                <span className="text-xs text-slate-400 mb-1">Título del punto</span>
+                <span className="text-xs text-ink-dim mb-1">Título del punto</span>
                 <input
                   type="text"
                   value={draftLabel}
                   maxLength={HOTSPOT_LABEL_MAX}
                   onChange={(e) => setDraftLabel(e.target.value.slice(0, HOTSPOT_LABEL_MAX))}
                   placeholder={draftKind === 'portal' ? 'Ej. Ir a la Plaza Principal' : 'Ej. Torre Colonial — Siglo XVIII'}
-                  className="w-full rounded-xl border border-slate-800 bg-slate-950/90 px-3 py-2 text-base sm:text-sm text-white placeholder:text-slate-500 focus:border-orange-500/60 focus:outline-none focus:ring-1 focus:ring-orange-500/30"
+                  className="w-full rounded-xl border border-rule bg-night/90 px-3 py-2 text-base sm:text-sm text-white placeholder:text-ink-faint focus:border-adobe/60 focus:outline-none focus:ring-1 focus:ring-adobe/30"
                 />
               </label>
 
               {draftKind === 'portal' && otherTargets.length > 0 && (
                 <label className="flex flex-col">
-                  <span className="text-xs text-slate-400 mb-1">Escena destino</span>
+                  <span className="text-xs text-ink-dim mb-1">Escena destino</span>
                   <select
                     value={draftLinkTargetId}
                     onChange={(e) => setDraftLinkTargetId(e.target.value)}
-                    className="w-full rounded-xl border border-slate-800 bg-slate-950/90 px-3 py-2 text-base sm:text-sm text-white focus:border-orange-500/60 focus:outline-none"
+                    className="w-full rounded-xl border border-rule bg-night/90 px-3 py-2 text-base sm:text-sm text-white focus:border-adobe/60 focus:outline-none"
                   >
                     {otherTargets.map((t) => (
                       <option key={t.id} value={t.id}>
@@ -1166,14 +1166,14 @@ export const CameraView: React.FC<CameraViewProps> = ({
               )}
 
               <label className="flex flex-col">
-                <span className="text-xs text-slate-400 mb-1">Descripción (opcional)</span>
+                <span className="text-xs text-ink-dim mb-1">Descripción (opcional)</span>
                 <textarea
                   rows={3}
                   value={draftDescription}
                   maxLength={HOTSPOT_DESC_MAX}
                   onChange={(e) => setDraftDescription(e.target.value.slice(0, HOTSPOT_DESC_MAX))}
                   placeholder="Historia, dato cultural o indicación para el visitante…"
-                  className="w-full rounded-xl border border-slate-800 bg-slate-950/90 px-3 py-2 text-base sm:text-sm text-white placeholder:text-slate-500 focus:border-orange-500/60 focus:outline-none focus:ring-1 focus:ring-orange-500/30 resize-none"
+                  className="w-full rounded-xl border border-rule bg-night/90 px-3 py-2 text-base sm:text-sm text-white placeholder:text-ink-faint focus:border-adobe/60 focus:outline-none focus:ring-1 focus:ring-adobe/30 resize-none"
                 />
               </label>
             </div>
@@ -1182,7 +1182,7 @@ export const CameraView: React.FC<CameraViewProps> = ({
               <button
                 type="button"
                 onClick={() => setDraftAnchor(null)}
-                className="flex-1 rounded-xl border border-slate-700/80 bg-slate-900/80 py-2.5 text-sm text-slate-200 hover:bg-slate-800 cursor-pointer"
+                className="sl-btn sl-btn--quiet flex-1"
               >
                 Cancelar
               </button>
@@ -1190,7 +1190,7 @@ export const CameraView: React.FC<CameraViewProps> = ({
                 type="button"
                 disabled={!draftLabel.trim()}
                 onClick={handleSaveHotspot}
-                className="flex-1 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-400 hover:to-orange-500 disabled:opacity-40 disabled:pointer-events-none py-2.5 text-sm font-semibold text-white cursor-pointer"
+                className="sl-btn sl-btn--primary flex-1"
               >
                 Guardar punto
               </button>

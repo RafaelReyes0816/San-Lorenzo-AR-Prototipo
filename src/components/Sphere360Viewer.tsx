@@ -525,7 +525,7 @@ export const Sphere360Viewer: React.FC<Sphere360ViewerProps> = ({
           alt="Vista del lugar en modo compatible"
           className="w-full h-full object-cover"
         />
-        <span className="absolute top-18 left-1/2 -translate-x-1/2 z-20 rounded-full bg-slate-950/85 border border-slate-700 px-3 py-1 text-[11px] text-slate-300">
+        <span className="absolute top-18 left-1/2 -translate-x-1/2 z-20 rounded-full bg-night/85 border border-rule px-3 py-1 text-[11px] text-ink-dim">
           Modo compatible (sin WebGL)
         </span>
       </div>
@@ -576,15 +576,15 @@ export const Sphere360Viewer: React.FC<Sphere360ViewerProps> = ({
                 aria-label={isPortal ? `Ir a ${hs.label}` : `Punto de interés: ${hs.label}`}
                 className={`absolute top-0 left-0 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold shadow-xl backdrop-blur-md transition-colors cursor-pointer ${
                   isPortal
-                    ? 'bg-orange-500/92 border-orange-200/80 text-white hover:bg-orange-400 shadow-orange-500/35'
+                    ? 'bg-adobe/92 border-adobe-soft/80 text-white hover:bg-adobe-soft shadow-adobe/35'
                     : isSelected
-                      ? 'bg-sky-400 border-white text-slate-950 shadow-sky-400/40'
-                      : 'bg-slate-950/85 border-sky-400/75 text-sky-100 hover:bg-sky-500/30 shadow-sky-500/25'
+                      ? 'bg-valley-soft border-white text-night shadow-valley-soft/40'
+                      : 'bg-night/85 border-valley-soft/75 text-valley-soft hover:bg-valley/30 shadow-valley/25'
                 }`}
               >
                 <span
                   className={`w-2 h-2 rounded-full shrink-0 animate-pulse ${
-                    isPortal ? 'bg-white' : isSelected ? 'bg-slate-950' : 'bg-sky-400'
+                    isPortal ? 'bg-white' : isSelected ? 'bg-night' : 'bg-valley-soft'
                   }`}
                 />
                 {isPortal ? (

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowLeft,
@@ -24,8 +24,10 @@ import {
 } from 'lucide-react';
 import { CompiledMindBundle, TargetItem } from '../types/ar';
 import { downloadMindFile, parseImportedMindFile, processImageFile } from '../utils/mindCompiler';
+import { LocationPickerModal } from './LocationPickerModal';
 import { ResilientImage } from './ResilientImage';
 import { SanLorenzoLogo } from './SanLorenzoLogo';
+import type { MapPlace } from './PlacesMap';
 
 interface EditorViewProps {
   targets: TargetItem[];
@@ -38,6 +40,7 @@ interface EditorViewProps {
   onMoveTarget: (index: number, direction: -1 | 1) => void;
   onClearTargets: () => void;
   onUpdateTarget: (id: string, patch: Partial<Pick<TargetItem, 'title' | 'subtitle'>>) => void;
+  onUpdateTargetLocation: (id: string, coords: { lat: number; lng: number } | null) => void;
   onRestoreDefaults: () => void;
   onImportMind: (bundle: CompiledMindBundle) => void;
   onStartCompile: () => void;
@@ -72,13 +75,15 @@ function isAllowedMind(file: File): boolean {
 }
 
 // ---- Shared class strings ---------------------------------------------------
-const glassCard = 'bg-slate-900/75 border border-slate-800/80 backdrop-blur-md rounded-2xl';
+// El taller tiene su propio lenguaje: superficies mates, ángulos vivos y
+// controles densos. Nada de desenfoque ni de sombras blandas.
+const benchCard = 'bg-[#17181f] border border-rule-soft rounded-lg';
 const iconBtn =
-  'min-w-9 min-h-9 inline-flex items-center justify-center rounded-xl border border-slate-700/80 bg-slate-900/80 text-slate-300 transition-colors hover:bg-slate-800 hover:text-white disabled:opacity-30 disabled:pointer-events-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60';
+  'min-w-8 min-h-8 inline-flex items-center justify-center rounded-md border border-rule bg-[#17181f] text-ink-dim transition-colors hover:bg-night-3 hover:text-ink disabled:opacity-30 disabled:pointer-events-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-adobe-soft';
 const inputCls =
-  'w-full rounded-xl border border-slate-800 bg-slate-950/90 px-3 py-2 text-base sm:text-sm text-white placeholder:text-slate-500 transition-colors focus:border-orange-500/60 focus:outline-none focus:ring-1 focus:ring-orange-500/30';
+  'w-full rounded-md border border-rule bg-[#12131a] px-2.5 py-1.5 text-[13px] text-ink placeholder:text-ink-faint transition-colors focus:border-adobe/70 focus:outline-none';
 const ctaCls =
-  'w-full py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-400 hover:to-orange-500 disabled:opacity-50 disabled:pointer-events-none text-white font-semibold shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2 active:scale-[0.99] transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-300';
+  'w-full min-h-11 px-4 rounded-md bg-adobe hover:bg-adobe-soft disabled:opacity-50 disabled:pointer-events-none text-white font-semibold flex items-center justify-center gap-2 transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-adobe-soft';
 
 export const EditorView: React.FC<EditorViewProps> = ({
   targets,
@@ -91,6 +96,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
   onMoveTarget,
   onClearTargets,
   onUpdateTarget,
+  onUpdateTargetLocation,
   onRestoreDefaults,
   onImportMind,
   onStartCompile,
@@ -102,6 +108,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
   const [savedFeedback, setSavedFeedback] = useState(false);
   const [importError, setImportError] = useState<string | null>(null);
   const [previewTarget, setPreviewTarget] = useState<TargetItem | null>(null);
+  const [locationTarget, setLocationTarget] = useState<TargetItem | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
   const [confirmClearOpen, setConfirmClearOpen] = useState(false);
@@ -111,6 +118,16 @@ export const EditorView: React.FC<EditorViewProps> = ({
 
   const count = targets.length;
   const allWithinLimit = targets.every((t) => Math.max(t.width, t.height) <= MAX_DIMENSION);
+  const mappedPlaces = useMemo<MapPlace[]>(
+    () =>
+      targets
+        .map((target, index) => ({ target, index }))
+        .filter(
+          (place) =>
+            typeof place.target.lat === 'number' && typeof place.target.lng === 'number'
+        ),
+    [targets]
+  );
   const primaryLabel = isCompiled ? 'Abrir cámara AR' : 'Compilar y abrir cámara';
   const primaryAction = isCompiled ? onOpenCamera : onStartCompile;
 
@@ -213,13 +230,10 @@ export const EditorView: React.FC<EditorViewProps> = ({
 
   const statusPill = (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium max-w-[60%] ${
-        isCompiled
-          ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
-          : 'bg-amber-500/10 border-amber-500/30 text-amber-400'
+      className={`sl-chip max-w-[60%] ${
+        isCompiled ? '!text-sun !border-sun/40' : '!text-ink-faint'
       }`}
     >
-      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${isCompiled ? 'bg-emerald-400' : 'bg-amber-400'}`} />
       <span className="truncate">{isCompiled ? compiledLabel || 'Target listo' : 'Sin compilar'}</span>
     </span>
   );
@@ -229,15 +243,15 @@ export const EditorView: React.FC<EditorViewProps> = ({
       type="button"
       onClick={handleDownloadMind}
       aria-label="Descargar archivo .mind"
-      className="shrink-0 min-h-12 px-4 rounded-xl border border-slate-700/80 bg-slate-900/80 text-slate-200 inline-flex items-center justify-center gap-1.5 text-sm font-medium transition-colors hover:bg-slate-800 cursor-pointer"
+      className="shrink-0 min-h-10 px-3 rounded-md border border-rule bg-[#17181f] text-ink inline-flex items-center justify-center gap-1.5 text-[13px] font-medium transition-colors hover:bg-night-3 cursor-pointer"
     >
-      {savedFeedback ? <Check className="w-4 h-4 text-emerald-400" /> : <Download className="w-4 h-4" />}
+      {savedFeedback ? <Check className="w-4 h-4 text-sun" /> : <Download className="w-4 h-4" />}
       <span>{savedFeedback ? 'Guardado' : '.mind'}</span>
     </button>
   );
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-slate-950 text-slate-200 font-body">
+    <div className="min-h-screen overflow-x-hidden bg-[#0f1016] text-ink font-body">
       {/* Hidden .mind picker shared by header button and menu */}
       <input
         ref={importMindRef}
@@ -250,8 +264,8 @@ export const EditorView: React.FC<EditorViewProps> = ({
       />
 
       {/* ---------- Header ---------- */}
-      <header className="sticky top-0 z-30 bg-slate-950/85 backdrop-blur-xl border-b border-slate-800/60">
-        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <header className="sticky top-0 z-30 bg-[#0f1016] border-b border-rule-soft">
+        <div className="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             {onBackToExplore && (
               <button
@@ -265,10 +279,14 @@ export const EditorView: React.FC<EditorViewProps> = ({
             )}
             <SanLorenzoLogo />
             <div className="flex flex-col min-w-0">
-              <h1 className="text-white font-bold text-lg leading-tight truncate">Probador AR</h1>
-              <span className="text-orange-400 text-xs font-medium truncate">San Lorenzo · Tarija</span>
-              <span className="text-slate-400 text-xs tabular-nums truncate">
-                {count} {count === 1 ? 'imagen' : 'imágenes'} · máx. {MAX_DIMENSION} px
+              <h1 className="font-display text-[17px] font-semibold leading-none text-ink truncate">
+                Taller de prencompresión
+              </h1>
+              <span className="mt-1.5 text-[11px] leading-none text-ink-faint truncate">
+                Probador AR. San Lorenzo, Tarija.
+              </span>
+              <span className="mt-1 text-[11px] leading-none text-ink-dim tabular-nums truncate">
+                {count} {count === 1 ? 'imagen cargada' : 'imágenes cargadas'}. Máximo {MAX_DIMENSION} px.
               </span>
             </div>
           </div>
@@ -277,7 +295,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
             <button
               type="button"
               onClick={openMindPicker}
-              className="hidden sm:inline-flex items-center gap-1.5 bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 text-slate-200 rounded-xl px-3 py-2 text-sm transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 bg-[#17181f] hover:bg-night-3 border border-rule text-ink rounded-md px-3 py-2 text-[13px] font-medium transition-colors cursor-pointer"
             >
               <FileUp className="w-4 h-4" />
               Importar .mind
@@ -298,15 +316,15 @@ export const EditorView: React.FC<EditorViewProps> = ({
               {menuOpen && (
                 <div
                   role="menu"
-                  className="animate-fade-slide-up absolute right-0 mt-2 w-60 rounded-2xl border border-slate-800 bg-slate-900/95 backdrop-blur-xl shadow-2xl shadow-black/40 p-1.5"
+                  className="animate-fade-slide-up absolute right-0 mt-2 w-60 rounded-lg border border-rule bg-[#17181f] shadow-2xl shadow-black/50 p-1"
                 >
                   <button
                     type="button"
                     role="menuitem"
                     onClick={openMindPicker}
-                    className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-200 hover:bg-slate-800 cursor-pointer"
+                    className="w-full flex items-center gap-3 rounded-md px-3 py-2 text-[13px] text-ink hover:bg-night-3 cursor-pointer"
                   >
-                    <FileUp className="w-4 h-4 text-sky-400" />
+                    <FileUp className="w-4 h-4 text-valley-soft" />
                     Importar archivo .mind
                   </button>
                   <button
@@ -316,12 +334,12 @@ export const EditorView: React.FC<EditorViewProps> = ({
                       setMenuOpen(false);
                       setGuideOpen(true);
                     }}
-                    className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-200 hover:bg-slate-800 cursor-pointer"
+                    className="w-full flex items-center gap-3 rounded-md px-3 py-2 text-[13px] text-ink hover:bg-night-3 cursor-pointer"
                   >
-                    <BookOpen className="w-4 h-4 text-sky-400" />
+                    <BookOpen className="w-4 h-4 text-valley-soft" />
                     Guía de escaneo AR
                   </button>
-                  <div className="my-1 h-px bg-slate-800" />
+                  <div className="my-1 h-px bg-rule-soft" />
                   <button
                     type="button"
                     role="menuitem"
@@ -330,7 +348,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
                       setMenuOpen(false);
                       setConfirmClearOpen(true);
                     }}
-                    className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-rose-400 hover:bg-rose-500/10 disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+                    className="w-full flex items-center gap-3 rounded-md px-3 py-2 text-[13px] text-brick hover:bg-brick/10 disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                     Limpiar proyecto
@@ -366,26 +384,26 @@ export const EditorView: React.FC<EditorViewProps> = ({
                 className="sr-only"
               />
               <div
-                className={`flex items-center justify-between gap-4 rounded-2xl border-2 border-dashed p-4 transition-all ${
+                className={`flex items-center justify-between gap-4 rounded-lg border border-dashed p-3.5 transition-colors ${
                   isDragging
-                    ? 'border-sky-400 bg-sky-950/35 scale-[1.01]'
-                    : 'border-sky-500/40 bg-sky-950/15 hover:bg-sky-950/25 hover:border-sky-500/60'
+                    ? 'border-valley-soft bg-valley-deep/40'
+                    : 'border-rule bg-[#17181f] hover:border-valley/60 hover:bg-[#1b1c25]'
                 }`}
               >
                 <div className="flex items-center gap-4 min-w-0">
-                  <span className="w-11 h-11 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-400 inline-flex items-center justify-center shrink-0">
+                  <span className="w-9 h-9 rounded-md bg-valley/12 border border-valley/30 text-valley-soft inline-flex items-center justify-center shrink-0">
                     <ImagePlus className="w-5 h-5" />
                   </span>
                   <div className="flex flex-col min-w-0">
-                    <span className="text-white font-semibold text-sm sm:text-base">
+                    <span className="text-ink font-semibold text-[14px]">
                       {isProcessingFiles ? 'Procesando imágenes…' : 'Agregar imágenes'}
                     </span>
-                    <span className="text-slate-400 text-xs sm:text-sm truncate">
-                      PNG, JPG o panorámica · 360° en cámara
+                    <span className="text-ink-dim text-[12px] truncate">
+                      PNG, JPG o panorámica para ver en 360°
                     </span>
                   </div>
                 </div>
-                <ChevronRight className="w-5 h-5 text-sky-400 shrink-0" />
+                <ChevronRight className="w-5 h-5 text-valley-soft shrink-0" />
               </div>
             </label>
           </section>
@@ -393,7 +411,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
           {importError && (
             <div
               role="alert"
-              className="flex items-start gap-2 rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
+              className="flex items-start gap-2 rounded-md border border-brick/30 bg-brick/10 px-3 py-2.5 text-[13px] text-brick"
             >
               <TriangleAlert className="w-4 h-4 mt-0.5 shrink-0" />
               <span className="flex-1">{importError}</span>
@@ -401,7 +419,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
                 type="button"
                 onClick={() => setImportError(null)}
                 aria-label="Cerrar aviso"
-                className="text-rose-300 hover:text-white cursor-pointer"
+                className="text-brick hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -409,52 +427,55 @@ export const EditorView: React.FC<EditorViewProps> = ({
           )}
 
           {statusBanner && (
-            <section aria-live="polite" className={`${glassCard} p-4 flex flex-col gap-2`}>
+            <section aria-live="polite" className={`${benchCard} p-4 flex flex-col gap-2`}>
               <div className="flex items-center justify-between gap-3">
-                <span className="text-sm font-medium text-slate-100">{statusBanner.label}</span>
-                <span className="font-mono text-sm text-emerald-400 tabular-nums">{statusBanner.badge}</span>
+                <span className="text-sm font-medium text-ink">{statusBanner.label}</span>
+                <span className="font-mono text-sm text-sun tabular-nums">{statusBanner.badge}</span>
               </div>
-              <div className="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
-                <div className="h-full w-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-400" />
+              <div className="h-1.5 w-full rounded-full bg-night-3 overflow-hidden">
+                <div className="h-full w-full rounded-full bg-gradient-to-r from-sun to-sun" />
               </div>
             </section>
           )}
 
           {/* Target list */}
-          <section aria-label="Lista de imágenes" className="flex flex-col gap-4">
+          <section aria-label="Lista de imágenes" className="flex flex-col gap-3">
             <div className="flex items-center justify-between gap-3">
-              <h2 className="text-white font-semibold text-base sm:text-lg">
-                Imágenes objetivo <span className="text-slate-500 tabular-nums">({count})</span>
+              <h2 className="font-display text-[19px] font-semibold text-ink">
+                Imágenes objetivo
+                <span className="ml-2 text-[13px] text-ink-faint tabular-nums">{count}</span>
               </h2>
               {statusPill}
             </div>
 
             {count > 0 ? (
-              <ul className="flex flex-col gap-4">
+              <ul className="flex flex-col gap-2">
                 {targets.map((target, index) => {
                   const descriptor = compiledBundle?.descriptors.find((d) => d.id === target.id);
+                  const hasCoords =
+                    typeof target.lat === 'number' && typeof target.lng === 'number';
                   return (
                     <li
                       key={target.id}
-                      className="animate-fade-slide-up bg-slate-900/80 border border-slate-800 rounded-2xl p-4 flex flex-col gap-4 transition-colors hover:border-slate-700"
+                      className="bg-[#17181f] border border-rule-soft rounded-lg p-3 flex flex-col gap-3 transition-colors hover:border-rule"
                     >
                       {/* Card top bar */}
                       <div className="flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <span className="shrink-0 rounded-lg bg-orange-500/15 border border-orange-500/30 px-2 py-0.5 font-mono text-xs text-orange-300 tabular-nums">
-                            #{index + 1}
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <span className="shrink-0 w-6 text-[12px] font-semibold text-ink-faint tabular-nums">
+                            {String(index + 1).padStart(2, '0')}
                           </span>
                           <span
-                            className="truncate max-w-[120px] sm:max-w-xs text-sm text-slate-300"
+                            className="truncate max-w-[120px] sm:max-w-xs text-[13px] text-ink-dim"
                             title={target.fileName}
                           >
                             {target.fileName}
                           </span>
-                          <span className="hidden sm:inline shrink-0 font-mono text-xs text-slate-500 tabular-nums">
+                          <span className="hidden sm:inline shrink-0 text-[11px] text-ink-faint tabular-nums">
                             {target.width}×{target.height}
                           </span>
                         </div>
-                        <div className="flex items-center gap-1.5 shrink-0">
+                        <div className="flex items-center gap-1 shrink-0">
                           <button
                             type="button"
                             disabled={index === 0}
@@ -477,7 +498,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
                             type="button"
                             onClick={() => onRemoveTarget(target.id)}
                             aria-label={`Quitar imagen ${index + 1}`}
-                            className={`${iconBtn} text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 hover:border-rose-500/40`}
+                            className={`${iconBtn} text-brick hover:text-brick hover:bg-brick/10 hover:border-brick/40`}
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -485,13 +506,13 @@ export const EditorView: React.FC<EditorViewProps> = ({
                       </div>
 
                       {/* Card body */}
-                      <div className="grid grid-cols-[88px_1fr] sm:grid-cols-[110px_1fr] gap-4 items-center">
+                      <div className="grid grid-cols-[72px_1fr] sm:grid-cols-[92px_1fr] gap-3 items-start">
                         <div className="flex flex-col gap-1.5">
                           <button
                             type="button"
                             onClick={() => setPreviewTarget(target)}
                             aria-label={`Ampliar vista previa de ${target.title || target.fileName}`}
-                            className="group relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-slate-700/60 bg-slate-950 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+                            className="group relative aspect-[3/4] w-full overflow-hidden rounded-md border border-rule bg-night cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-adobe-soft"
                           >
                             <ResilientImage
                               src={target.imageUrl}
@@ -499,18 +520,18 @@ export const EditorView: React.FC<EditorViewProps> = ({
                               fallbackLabel={`#${index + 1}`}
                               className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                             />
-                            <span className="absolute inset-0 flex items-center justify-center bg-slate-950/50 opacity-0 transition-opacity group-hover:opacity-100">
-                              <ZoomIn className="w-5 h-5 text-white" />
+                            <span className="absolute inset-0 flex items-center justify-center bg-night/60 opacity-0 transition-opacity group-hover:opacity-100">
+                              <ZoomIn className="w-4 h-4 text-ink" />
                             </span>
                           </button>
-                          <span className="sm:hidden text-center font-mono text-[11px] text-slate-500 tabular-nums">
+                          <span className="sm:hidden text-center text-[10.5px] text-ink-faint tabular-nums">
                             {target.width}×{target.height}
                           </span>
                         </div>
 
-                        <div className="flex flex-col gap-3 min-w-0">
+                        <div className="flex flex-col gap-2.5 min-w-0">
                           <label className="flex flex-col">
-                            <span className="text-xs text-slate-400 mb-1">Nombre visible</span>
+                            <span className="sl-eyebrow mb-1">Nombre visible</span>
                             <input
                               type="text"
                               value={target.title ?? ''}
@@ -523,7 +544,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
                             />
                           </label>
                           <label className="flex flex-col">
-                            <span className="text-xs text-slate-400 mb-1">Texto opcional</span>
+                            <span className="sl-eyebrow mb-1">Texto opcional</span>
                             <input
                               type="text"
                               value={target.subtitle ?? ''}
@@ -535,27 +556,56 @@ export const EditorView: React.FC<EditorViewProps> = ({
                               className={inputCls}
                             />
                           </label>
-                          {(descriptor || (target.hotspots && target.hotspots.length > 0)) && (
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              {descriptor && (
-                                <>
-                                  <span className="rounded-md bg-sky-500/10 border border-sky-500/25 px-1.5 py-0.5 font-mono text-[11px] text-sky-300 tabular-nums">
-                                    {descriptor.featurePoints} pts
-                                  </span>
-                                  <span className="rounded-md bg-emerald-500/10 border border-emerald-500/25 px-1.5 py-0.5 font-mono text-[11px] text-emerald-300 tabular-nums">
-                                    {descriptor.contrastScore}% contraste
-                                  </span>
-                                </>
-                              )}
-                              {target.hotspots && target.hotspots.length > 0 && (
-                                <span className="inline-flex items-center gap-1 rounded-md bg-orange-500/10 border border-orange-500/25 px-1.5 py-0.5 font-mono text-[11px] text-orange-300 tabular-nums">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            {hasCoords ? (
+                              <>
+                                <span className="sl-chip !text-valley-soft">
                                   <MapPin className="w-3 h-3" aria-hidden="true" />
-                                  {target.hotspots.length}{' '}
-                                  {target.hotspots.length === 1 ? 'punto 360°' : 'puntos 360°'}
+                                  {target.lat!.toFixed(4)}, {target.lng!.toFixed(4)}
                                 </span>
-                              )}
-                            </div>
-                          )}
+                                <button
+                                  type="button"
+                                  onClick={() => setLocationTarget(target)}
+                                  className="sl-chip !text-ink-dim hover:!text-ink hover:!border-valley-soft/60 transition-colors cursor-pointer"
+                                >
+                                  Cambiar
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => onUpdateTargetLocation(target.id, null)}
+                                  className="sl-chip !text-brick hover:!border-brick/50 transition-colors cursor-pointer"
+                                >
+                                  Quitar
+                                </button>
+                              </>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => setLocationTarget(target)}
+                                className="inline-flex items-center gap-1 rounded-md border border-dashed border-rule px-1.5 py-0.5 text-[11px] font-semibold text-ink-dim hover:text-valley-soft hover:border-valley-soft/60 transition-colors cursor-pointer"
+                              >
+                                <MapPin className="w-3 h-3" aria-hidden="true" />
+                                Ubicar en el mapa
+                              </button>
+                            )}
+                            {descriptor && (
+                              <>
+                                <span className="sl-chip !text-valley-soft">
+                                  {descriptor.featurePoints} pts
+                                </span>
+                                <span className="sl-chip !text-sun">
+                                  {descriptor.contrastScore}% contraste
+                                </span>
+                              </>
+                            )}
+                            {target.hotspots && target.hotspots.length > 0 && (
+                              <span className="sl-chip !text-adobe-soft">
+                                <MapPin className="w-3 h-3" aria-hidden="true" />
+                                {target.hotspots.length}{' '}
+                                {target.hotspots.length === 1 ? 'punto 360°' : 'puntos 360°'}
+                              </span>
+                            )}
+                          </div>
                         </div>
                       </div>
                     </li>
@@ -563,18 +613,19 @@ export const EditorView: React.FC<EditorViewProps> = ({
                 })}
               </ul>
             ) : (
-              <div className={`${glassCard} p-8 flex flex-col items-center text-center gap-3`}>
-                <span className="w-14 h-14 rounded-2xl bg-slate-800/80 text-slate-500 inline-flex items-center justify-center">
-                  <Images className="w-7 h-7" />
+              <div className={`${benchCard} p-8 flex flex-col items-center text-center gap-3`}>
+                <span className="w-11 h-11 rounded-md bg-night-3 text-ink-faint inline-flex items-center justify-center">
+                  <Images className="w-5 h-5" />
                 </span>
-                <p className="text-white font-semibold">No hay imágenes cargadas</p>
-                <p className="text-sm text-slate-400 max-w-xs">
-                  Agrega una o más imágenes con buen contraste, o importa un archivo .mind compilado.
+                <p className="text-ink font-semibold text-[15px]">No hay imágenes cargadas</p>
+                <p className="text-[13px] text-ink-dim max-w-xs leading-relaxed">
+                  Agrega una o más imágenes con buen contraste, o importa un archivo .mind
+                  compilado.
                 </p>
                 <button
                   type="button"
                   onClick={onRestoreDefaults}
-                  className="mt-1 inline-flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/80 px-3 py-2 text-sm text-slate-200 hover:bg-slate-800 cursor-pointer"
+                  className="mt-1 sl-btn sl-btn--quiet"
                 >
                   <RotateCcw className="w-4 h-4" />
                   Cargar ejemplos
@@ -586,14 +637,14 @@ export const EditorView: React.FC<EditorViewProps> = ({
 
         {/* Right column: control panel (desktop) */}
         <aside className="hidden lg:flex lg:col-span-4 sticky top-24 flex-col gap-4">
-          <div className={`${glassCard} p-5 flex flex-col gap-5`}>
+          <div className={`${benchCard} p-5 flex flex-col gap-5`}>
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-white font-semibold">Panel de control</h2>
+              <h2 className="font-display text-[17px] font-semibold text-ink">Panel de control</h2>
               {statusPill}
             </div>
 
             {/* Simulated AR viewfinder */}
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-rule bg-night">
               {targets[0] ? (
                 <ResilientImage
                   src={targets[0].imageUrl}
@@ -601,18 +652,18 @@ export const EditorView: React.FC<EditorViewProps> = ({
                   className="absolute inset-0 h-full w-full object-cover opacity-60"
                 />
               ) : (
-                <div className="absolute inset-0 flex items-center justify-center text-slate-600">
+                <div className="absolute inset-0 flex items-center justify-center text-ink-faint">
                   <ScanLine className="w-10 h-10" />
                 </div>
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/40" />
+              <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-transparent to-night/40" />
               <div className="absolute inset-6">
-                <span className="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-sky-400 rounded-tl-md" />
-                <span className="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-sky-400 rounded-tr-md" />
-                <span className="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-sky-400 rounded-bl-md" />
-                <span className="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-sky-400 rounded-br-md" />
+                <span className="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-valley-soft rounded-tl-md" />
+                <span className="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-valley-soft rounded-tr-md" />
+                <span className="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-valley-soft rounded-bl-md" />
+                <span className="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-valley-soft rounded-br-md" />
               </div>
-              <span className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-slate-950/80 border border-slate-700/80 px-2.5 py-0.5 text-[11px] text-slate-300">
+              <span className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-night/80 border border-rule/80 px-2.5 py-0.5 text-[11px] text-ink-dim">
                 Visor AR · vista previa
               </span>
             </div>
@@ -636,9 +687,9 @@ export const EditorView: React.FC<EditorViewProps> = ({
       </div>
 
       {/* ---------- Mobile dock ---------- */}
-      <footer className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/90 backdrop-blur-xl border-t border-slate-800/80 px-4 pt-2.5 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <footer className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#0f1016] border-t border-rule-soft px-4 pt-2.5 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <div className="max-w-6xl mx-auto">
-          <p className="text-xs text-slate-400 text-center mb-2">
+          <p className="text-[11px] text-ink-faint text-center mb-2">
             {count === 0
               ? 'Agrega imágenes para comenzar'
               : isCompiled
@@ -658,11 +709,11 @@ export const EditorView: React.FC<EditorViewProps> = ({
       {/* ---------- Preview lightbox ---------- */}
       {previewTarget && (
         <Overlay label={`Vista previa de ${previewTarget.title || previewTarget.fileName}`} onClose={() => setPreviewTarget(null)}>
-          <div className="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 flex flex-col">
-            <div className="flex items-center justify-between gap-3 border-b border-slate-800 px-4 py-3">
+          <div className="w-full max-w-xl overflow-hidden rounded-lg border border-rule bg-[#17181f] flex flex-col">
+            <div className="flex items-center justify-between gap-3 border-b border-rule px-4 py-3">
               <div className="min-w-0">
                 <h3 className="truncate font-semibold text-white">{previewTarget.title || previewTarget.fileName}</h3>
-                <p className="truncate font-mono text-xs text-slate-400 tabular-nums">
+                <p className="truncate font-mono text-xs text-ink-dim tabular-nums">
                   {previewTarget.width}×{previewTarget.height} · {previewTarget.fileName}
                 </p>
               </div>
@@ -670,7 +721,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="flex max-h-[70vh] items-center justify-center overflow-auto bg-slate-950 p-3">
+            <div className="flex max-h-[70vh] items-center justify-center overflow-auto bg-night p-3">
               <ResilientImage
                 src={previewTarget.imageUrl}
                 alt={previewTarget.title || previewTarget.fileName}
@@ -684,17 +735,17 @@ export const EditorView: React.FC<EditorViewProps> = ({
       {/* ---------- AR scanning guide ---------- */}
       {guideOpen && (
         <Overlay label="Guía de escaneo AR" onClose={() => setGuideOpen(false)}>
-          <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-5 flex flex-col gap-4">
+          <div className="w-full max-w-md rounded-lg border border-rule bg-[#17181f] p-5 flex flex-col gap-4">
             <div className="flex items-center justify-between gap-3">
               <h3 className="flex items-center gap-2 font-semibold text-white">
-                <BookOpen className="w-5 h-5 text-sky-400" />
+                <BookOpen className="w-5 h-5 text-valley-soft" />
                 Guía de escaneo AR
               </h3>
               <button type="button" onClick={() => setGuideOpen(false)} aria-label="Cerrar guía" className={iconBtn}>
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <ul className="flex flex-col gap-3 text-sm text-slate-300">
+            <ul className="flex flex-col gap-3 text-sm text-ink-dim">
               <GuideTip icon={<Sun className="w-4 h-4" />} title="Buena iluminación">
                 Evita reflejos y sombras fuertes sobre la imagen impresa.
               </GuideTip>
@@ -711,7 +762,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
             <button
               type="button"
               onClick={() => setGuideOpen(false)}
-              className="w-full rounded-xl bg-sky-500/15 border border-sky-500/30 py-2.5 text-sm font-medium text-sky-300 hover:bg-sky-500/25 cursor-pointer"
+              className="w-full rounded-xl bg-valley/15 border border-valley/30 py-2.5 text-sm font-medium text-valley-soft hover:bg-valley/25 cursor-pointer"
             >
               Entendido
             </button>
@@ -722,14 +773,14 @@ export const EditorView: React.FC<EditorViewProps> = ({
       {/* ---------- Clear confirmation ---------- */}
       {confirmClearOpen && (
         <Overlay label="Confirmar limpieza del proyecto" onClose={() => setConfirmClearOpen(false)}>
-          <div className="w-full max-w-sm rounded-2xl border border-slate-800 bg-slate-900 p-5 flex flex-col gap-4">
+          <div className="w-full max-w-sm rounded-lg border border-rule bg-[#17181f] p-5 flex flex-col gap-4">
             <div className="flex items-start gap-3">
-              <span className="w-10 h-10 shrink-0 rounded-xl bg-rose-500/15 text-rose-400 inline-flex items-center justify-center">
+              <span className="w-10 h-10 shrink-0 rounded-xl bg-brick/15 text-brick inline-flex items-center justify-center">
                 <Trash2 className="w-5 h-5" />
               </span>
               <div>
                 <h3 className="font-semibold text-white">¿Limpiar proyecto?</h3>
-                <p className="mt-1 text-sm text-slate-400">
+                <p className="mt-1 text-sm text-ink-dim">
                   Se quitarán las {count} {count === 1 ? 'imagen' : 'imágenes'} y la compilación actual. Esta acción no se puede deshacer.
                 </p>
               </div>
@@ -738,7 +789,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
               <button
                 type="button"
                 onClick={() => setConfirmClearOpen(false)}
-                className="flex-1 rounded-xl border border-slate-700/80 bg-slate-900/80 py-2.5 text-sm text-slate-200 hover:bg-slate-800 cursor-pointer"
+                className="flex-1 rounded-xl border border-rule/80 bg-night-2/80 py-2.5 text-sm text-ink hover:bg-night-3 cursor-pointer"
               >
                 Cancelar
               </button>
@@ -748,13 +799,29 @@ export const EditorView: React.FC<EditorViewProps> = ({
                   onClearTargets();
                   setConfirmClearOpen(false);
                 }}
-                className="flex-1 rounded-xl bg-rose-500 py-2.5 text-sm font-semibold text-white hover:bg-rose-400 cursor-pointer"
+                className="flex-1 rounded-xl bg-brick py-2.5 text-sm font-semibold text-white hover:bg-brick cursor-pointer"
               >
                 Sí, limpiar
               </button>
             </div>
           </div>
         </Overlay>
+      )}
+      {/* ---------- Location picker ---------- */}
+      {locationTarget && (
+        <LocationPickerModal
+          target={locationTarget}
+          places={mappedPlaces}
+          onClose={() => setLocationTarget(null)}
+          onSave={(lat, lng) => {
+            onUpdateTargetLocation(locationTarget.id, { lat, lng });
+            setLocationTarget(null);
+          }}
+          onClear={() => {
+            onUpdateTargetLocation(locationTarget.id, null);
+            setLocationTarget(null);
+          }}
+        />
       )}
     </div>
   );
@@ -766,12 +833,12 @@ const ChecklistItem: React.FC<{ ok: boolean; label: string }> = ({ ok, label }) 
   <li className="flex items-center gap-2.5">
     <span
       className={`w-5 h-5 shrink-0 rounded-full inline-flex items-center justify-center border ${
-        ok ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-400' : 'bg-amber-500/10 border-amber-500/30 text-amber-400'
+        ok ? 'bg-sun/15 border-sun/40 text-sun' : 'bg-sun/10 border-sun/30 text-sun-soft'
       }`}
     >
-      {ok ? <Check className="w-3 h-3" /> : <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />}
+      {ok ? <Check className="w-3 h-3" /> : <span className="w-1.5 h-1.5 rounded-full bg-sun-soft" />}
     </span>
-    <span className={ok ? 'text-slate-200' : 'text-slate-400'}>{label}</span>
+    <span className={ok ? 'text-ink' : 'text-ink-dim'}>{label}</span>
   </li>
 );
 
@@ -781,12 +848,12 @@ const GuideTip: React.FC<{ icon: React.ReactNode; title: string; children: React
   children,
 }) => (
   <li className="flex items-start gap-3">
-    <span className="w-8 h-8 shrink-0 rounded-lg bg-sky-500/10 border border-sky-500/25 text-sky-400 inline-flex items-center justify-center">
+    <span className="w-8 h-8 shrink-0 rounded-lg bg-valley/10 border border-valley/25 text-valley-soft inline-flex items-center justify-center">
       {icon}
     </span>
     <span>
       <span className="block font-medium text-white">{title}</span>
-      <span className="text-slate-400">{children}</span>
+      <span className="text-ink-dim">{children}</span>
     </span>
   </li>
 );
@@ -801,7 +868,7 @@ const Overlay: React.FC<{ label: string; onClose: () => void; children: React.Re
     aria-modal="true"
     aria-label={label}
     onClick={onClose}
-    className="animate-fade-slide-up fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+    className="animate-fade-slide-up fixed inset-0 z-50 flex items-center justify-center bg-night/88 p-4"
   >
     <div onClick={(e) => e.stopPropagation()} className="contents">
       {children}

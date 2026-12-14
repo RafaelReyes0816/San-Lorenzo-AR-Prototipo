@@ -10,7 +10,7 @@ interface SanLorenzoLogoProps {
  */
 export const SanLorenzoLogo: React.FC<SanLorenzoLogoProps> = ({ className = '' }) => (
   <span
-    className={`w-11 h-11 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 shadow-lg shadow-orange-500/20 flex items-center justify-center shrink-0 ${className}`}
+    className={`w-11 h-11 rounded-xl bg-gradient-to-br from-adobe to-adobe-deep shadow-lg shadow-adobe/20 flex items-center justify-center shrink-0 ${className}`}
   >
     <svg
       viewBox="0 0 32 32"

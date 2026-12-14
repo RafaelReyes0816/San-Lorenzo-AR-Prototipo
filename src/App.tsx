@@ -147,6 +147,24 @@ export default function App() {
     );
   };
 
+  /** Asigna (o quita) la ubicación del lugar en el mapa. */
+  const handleUpdateTargetLocation = (
+    id: string,
+    coords: { lat: number; lng: number } | null
+  ) => {
+    userModifiedRef.current = true;
+    setTargets((prev) =>
+      prev.map((item) => {
+        if (item.id !== id) return item;
+        if (!coords) {
+          const { lat: _lat, lng: _lng, ...rest } = item;
+          return rest;
+        }
+        return { ...item, lat: coords.lat, lng: coords.lng };
+      })
+    );
+  };
+
   const handleAddHotspot = (targetId: string, hotspot: TargetHotspot) => {
     userModifiedRef.current = true;
     setTargets((prev) =>
@@ -298,6 +316,7 @@ export default function App() {
       onMoveTarget={handleMoveTarget}
       onClearTargets={handleClearTargets}
       onUpdateTarget={handleUpdateTarget}
+      onUpdateTargetLocation={handleUpdateTargetLocation}
       onRestoreDefaults={handleRestoreDefaults}
       onImportMind={handleImportMind}
       onStartCompile={handleStartCompile}
