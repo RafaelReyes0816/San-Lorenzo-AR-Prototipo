@@ -152,7 +152,7 @@ export const ChapacoGuide: React.FC<ChapacoGuideProps> = ({
     return (
       <section
         aria-label={`Resumen de ${target.title}`}
-        className="pointer-events-auto animate-fade-slide-up w-full max-w-md rounded-2xl bg-night/82 backdrop-blur-xl border border-rule/75 px-3 py-2.5 shadow-2xl shadow-black/50 flex items-center gap-3"
+        className="pointer-events-auto animate-fade-slide-up w-full max-w-md sl-glass-strong rounded-2xl px-3 py-2.5 flex items-center gap-3"
       >
         <button
           type="button"
@@ -204,7 +204,7 @@ export const ChapacoGuide: React.FC<ChapacoGuideProps> = ({
   return (
     <section
       aria-label={`Relato histórico de ${target.title}`}
-      className="pointer-events-auto animate-fade-slide-up w-full max-w-md rounded-3xl bg-night/92 backdrop-blur-xl border border-adobe/40 p-4 sm:p-5 shadow-2xl shadow-black/60 flex flex-col gap-3.5"
+      className="pointer-events-auto animate-fade-slide-up w-full max-w-md sl-glass-strong rounded-2xl border-adobe/25 p-4 sm:p-5 flex flex-col gap-3.5"
     >
       <div className="flex items-start gap-3">
         <ChapacoAvatar speaking={isSpeaking} size="lg" />
